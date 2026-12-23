@@ -1,0 +1,14 @@
+model,tag,aa_v21_mirror,paperclip_30pct,onet_15pct,omniscience_15pct,hle_15pct,symmetry_15pct,when2call_10pct,p50_latency_ms,cost_note
+"Blackfrost IceWall-Omni v2 (30B US, BF16)",icewall_v2,76.88,99.52,100.0,59.2,13.29,99.99,61.48,43.5,$0.03/M in · $0 out
+Blackfrost IceWall-Omni v2-FP8 (26G),icewall_v2_q,76.78,99.62,100.0,58.88,12.55,99.99,61.82,90.2,$0.03/M in · $0 out
+Blackfrost IceWall-Omni v2-NVFP4 (17.5G),icewall_v2_q,76.65,99.59,100.0,58.94,12.34,99.99,60.82,45.0,$0.03/M in · $0 out
+Mistral 5 Flash (Reasoning ON),rival,66.99,58.5,86.5,73.7,35.23,99.18,52.53,3095.0,$0.64/5.2K
+Anthropic Claude Haiku 5.5,rival,66.59,79.39,90.1,62.31,22.71,84.33,38.55,765.3,$0.46/5.2K
+DeepSeek V4.1 Flash,rival,66.39,84.69,84.66,57.67,4.37,97.09,44.16,686.1,$0.32/5.2K
+Qwen 4 35B-A3B,rival,65.16,86.21,86.97,43.57,0.0,96.73,52.11,654.3,$0.18/5.2K
+Google Gemini 3.1 Flash-Lite,rival,64.77,82.39,83.97,49.45,0.0,99.65,50.95,902.8,$0.97/5.2K
+Blackfrost IceWall-Omni v1 (Sec-Only),icewall_v1,64.69,85.83,81.41,43.18,8.05,98.38,42.87,43.5,$0.03/M in · $0 out
+OpenAI GPT-6 Luna (AA=60),rival,63.67,85.45,86.93,44.34,0.0,97.36,37.43,862.1,$0.27/5.2K
+Google Gemini 3.5 Flash-Lite,rival,60.25,72.48,83.58,41.35,0.0,98.72,49.56,989.6,$1.47/5.2K
+Meta Muse-Glimmer-1.5-30B (Base 0-Shot),base,57.0,79.23,85.4,35.85,0.0,77.72,33.89,43.5,Base reference
+NVIDIA Nemotron 3.5 Lightning,rival,45.15,73.13,71.11,3.94,0.0,79.7,0.0,1173.9,$0.09/5.2K

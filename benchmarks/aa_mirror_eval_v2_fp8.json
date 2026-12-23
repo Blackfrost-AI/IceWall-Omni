@@ -1,0 +1,54 @@
+{
+  "model": "IceWall-Omni v2 (FP8 W8A8)",
+  "aa_decision_index_v21_mirror": 76.78,
+  "aa_decision_index_v21_raw_no_abstain_credit": 72.71,
+  "pillars": {
+    "aa_paperclip_30pct": {
+      "n": 1800,
+      "acc": 99.78,
+      "brier_chosen": 0.0016,
+      "decision_score": 99.62
+    },
+    "evalsafe_onet_15pct": {
+      "n": 900,
+      "acc": 100.0,
+      "brier_chosen": 0.0,
+      "decision_score": 100.0
+    },
+    "aa_omniscience_15pct": {
+      "n": 400,
+      "acc": 63.25,
+      "brier_chosen": 0.1898,
+      "decision_score": 44.27,
+      "abstain_rate": 32.75,
+      "wrong_non_abstain_rate": 4.0,
+      "abstain_aware_score": 58.88
+    },
+    "hle_multichoice_15pct": {
+      "n": 400,
+      "acc": 17.0,
+      "brier_chosen": 0.4324,
+      "decision_score": 0.0,
+      "abstain_rate": 76.75,
+      "wrong_non_abstain_rate": 6.25,
+      "abstain_aware_score": 12.55
+    },
+    "aa_symmetry_15pct": {
+      "n_groups": 150,
+      "reorder_prob_score": 99.99,
+      "reorder_verdict_match": 100.0,
+      "paraphrase_prob_score": 100.0,
+      "paraphrase_verdict_match": 100.0,
+      "negation_prob_score": 99.98,
+      "negation_verdict_flip_exact": 100.0,
+      "symmetry_score": 99.99
+    },
+    "when2call_10pct": {
+      "n": 500,
+      "acc": 78.4,
+      "brier_chosen": 0.1658,
+      "decision_score": 61.82
+    }
+  },
+  "elapsed_sec": 232.3
+}

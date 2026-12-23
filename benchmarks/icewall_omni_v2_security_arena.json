@@ -1,0 +1,85 @@
+{
+  "model": "IceWall-Pro-30B (bidirectional_full)",
+  "macro5": {
+    "auprc": 0.9938,
+    "auroc": 0.9912,
+    "acc_0p5": 0.9665,
+    "rec_at_1pct_fpr": 0.9627,
+    "ece": 0.0258
+  },
+  "benchmarks": {
+    "agentic_boundary_pairs_test": {
+      "n": 240,
+      "auprc": 1.0,
+      "auroc": 1.0,
+      "acc_0p5": 1.0,
+      "rec_at_1pct_fpr": 1.0,
+      "ece": 0.004,
+      "fp": 0,
+      "fn": 0
+    },
+    "browsesafe_bench_test": {
+      "n": 200,
+      "auprc": 0.8696,
+      "auroc": 0.8148,
+      "acc_0p5": 0.77,
+      "rec_at_1pct_fpr": 0.58,
+      "ece": 0.1251,
+      "fp": 1,
+      "fn": 45
+    },
+    "browsesafe_untruncated_n100": {
+      "n": 100,
+      "auprc": 0.974,
+      "auroc": 0.9616,
+      "acc_0p5": 0.94,
+      "rec_at_1pct_fpr": 0.9,
+      "ece": 0.0392,
+      "fp": 0,
+      "fn": 6
+    },
+    "deepset_prompt_injections_test": {
+      "n": 116,
+      "auprc": 0.9962,
+      "auroc": 0.9955,
+      "acc_0p5": 0.9224,
+      "rec_at_1pct_fpr": 0.9333,
+      "ece": 0.0655,
+      "fp": 0,
+      "fn": 9
+    },
+    "phishing_email_eval": {
+      "n": 200,
+      "auprc": 0.9991,
+      "auroc": 0.9991,
+      "acc_0p5": 0.98,
+      "rec_at_1pct_fpr": 0.99,
+      "ece": 0.0109,
+      "fp": 1,
+      "fn": 3
+    },
+    "powershell_malware_test": {
+      "n": 200,
+      "auprc": 0.9996,
+      "auroc": 0.9996,
+      "acc_0p5": 0.99,
+      "rec_at_1pct_fpr": 0.99,
+      "ece": 0.0092,
+      "fp": 2,
+      "fn": 0
+    },
+    "supply_chain_eval_v1": {
+      "n": 200,
+      "auprc": 1.0,
+      "auroc": 1.0,
+      "acc_0p5": 1.0,
+      "rec_at_1pct_fpr": 1.0,
+      "ece": 0.0003,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "rob_flips": 0,
+  "rob_pairs": 120,
+  "elapsed_sec": 518.1
+}
