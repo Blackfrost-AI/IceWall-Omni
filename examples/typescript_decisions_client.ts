@@ -1,5 +1,5 @@
 /**
- * IceWall by Blackfrost — TypeScript Decision Barrier Client (Private Beta)
+ * IceWall by Blackfrost — TypeScript Decision Barrier Client
  * Zero external dependencies (Node 18+ / Edge fetch).
  */
 

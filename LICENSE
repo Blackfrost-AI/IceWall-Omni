@@ -20,11 +20,21 @@ limitations under the License.
 
 ---
 
-## 2. `IceWall-Omni` Model Weights & Hosted Beta API (Blackfrost-Pro Commercial Terms)
+## 2. `IceWall-Omni` Model Weights & Hosted API (Blackfrost-Pro Commercial Terms)
 
-`IceWall-Omni` (`30B`, `BF16` / `FP8` / `NVFP4`) is trained atop Meta's `Muse-Glimmer-1.5-30B` (`Apache-2.0` — see `NOTICE` for full upstream attribution). The `IceWall-Omni` model weights are **not** distributed in this repository and are offered exclusively through:
+`IceWall-Omni` (`30B`, `BF16` / `FP8` / `NVFP4`) is trained atop Meta's `Muse-Glimmer-1.5-30B` (`Apache-2.0` — see `NOTICE` for full upstream attribution). This repository does not distribute `IceWall-Omni` model weights. Blackfrost offers two commercial deployment options.
 
-1. **Blackfrost Hosted Decision API (Private Beta):** `/api/v1/decisions` and `/api/v1/systemone` under Strict Zero Data Retention (`0-day` retention) and Blackfrost-Pro Commercial API Terms (prohibiting distillation/scraping to train competing decision models, resale/proxying of subscriber-included access, and clarifying advisory decision signal scope).
-2. **Enterprise Sovereign VPC Appliance:** Commercial annual license for single-GPU `BF16`, `FP8`, or `NVFP4` deployment inside customer AWS, GCP, Azure, or on-premise environments.
+1. **Blackfrost Hosted Decision API.** The `/api/v1/decisions` and `/api/v1/systemone` endpoints apply zero-day retention to raw decision payloads. The Blackfrost-Pro Commercial API Terms prohibit distillation or scraping to train competing decision models and resale or proxying of subscriber-included access. Decision signals are advisory.
+2. **Sovereign Model Licensing.** Blackfrost offers annual commercial licenses by consultation for the single-GPU Sovereign VPC appliance (`BF16`, `FP8` or `NVFP4`) in customer AWS, GCP, Azure or on-premises environments. Direct access to IceWall-Omni weights requires separate approval and negotiated terms.
 
-For Enterprise VPC licensing or Private Beta access, contact `support@blackfrostai.com` or visit `https://blackfrostai.com/contact`.
+[Request a licensing consultation](https://icewall.blackfrostai.com/#licensing), read the [hosted API quickstart](https://icewall.blackfrostai.com/docs/quickstart) or contact `support@blackfrostai.com`.
+
+### 2.1 Anthropic exclusion (No Claude) for new commercial agreements
+
+**Scope.** This section applies only to new Blackfrost commercial agreements that incorporate this version of Section 2. It covers Blackfrost's proprietary IceWall-Omni model modifications, private weights, appliance software and hosted API access supplied under those agreements, to the extent Blackfrost controls the applicable rights.
+
+**Excluded parties.** Blackfrost grants no commercial license or access rights under this section to Anthropic, PBC, its successors, entities controlling, controlled by or under common control with it, or anyone acting on their behalf. This exclusion includes use through Claude, Claude Code, automated crawlers or other systems operated for the benefit of those parties.
+
+**No pass-through.** A licensee must not knowingly supply covered materials or access to an excluded party, directly or through an intermediary, for that party's own purposes. This includes use for training, fine-tuning, distillation, model evaluation, benchmarking or product development. An independent customer's choice of tools for its own work does not by itself breach this section. It does not authorize disclosure of protected materials, override confidentiality obligations or grant an excluded party rights to retain or reuse them.
+
+**Preserved rights.** This section does not amend existing agreements, restrict customer-owned data or change any rights under Section 1, the Apache License 2.0, other upstream or third-party licenses, or applicable law. Requesting a consultation does not create a license or constitute acceptance of commercial terms.

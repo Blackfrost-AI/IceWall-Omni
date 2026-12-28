@@ -4,14 +4,13 @@
 
 <br/>
 
-<sub><b>ICEWALL BY BLACKFROST · BLACKFROST-PRO DECISION SERIES · PRIVATE BETA</b></sub>
+<sub><b>ICEWALL BY BLACKFROST · BLACKFROST-PRO DECISION SERIES</b></sub>
 
 <h1>IceWall-Omni (30B)</h1>
 
 **The forty-millisecond decision barrier for enterprise AI — verified benchmark receipts, stock Meta `Muse-Glimmer-1.5-30B` ablation proof, and reproducible per-decision traces (`0` output tokens · `0-day` ZDR · `100%` American Apache-2.0 backbone)**
 
 <p>
-  <img src="https://img.shields.io/badge/Status-Private_Beta-08799B?style=for-the-badge" alt="Status: Private Beta" />
   <img src="https://img.shields.io/badge/AA_Decision_Index_Mirror-76.88_(%2B19.88_vs_Stock_Muse)-062538?style=for-the-badge" alt="76.88 AA Mirror" />
   <img src="https://img.shields.io/badge/Global_Security_Arena-%231_of_16_(0.9938_AUPRC)-08799B?style=for-the-badge" alt="Rank 1 of 16 Security Arena" />
   <img src="https://img.shields.io/badge/Negation_Symmetry-100.0%25_(vs_28.7%25_Stock)-067647?style=for-the-badge" alt="100% Negation Flip" />
@@ -24,9 +23,9 @@
   <a href="#proof-of-enhancement-stock-meta-muse-15-vs-icewall-omni">Stock Muse Lift</a> ·
   <a href="#aa-decision-index-v21-mirror-n--5200">AA Mirror (5,200)</a> ·
   <a href="#global-security-arena-16-models">Security Arena (16 Models)</a> ·
-  <a href="#live-enterprise-locate-isolation-and-symmetry-traces">Live Traces</a> ·
-  <a href="#private-beta-api-and-sovereign-vpc">Beta API &amp; VPC</a> ·
-  <a href="#data-provenance-and-honest-limits">Data &amp; Limits</a>
+  <a href="#live-enterprise-locate-isolation--symmetry-traces">Live Traces</a> ·
+  <a href="#hosted-api-and-sovereign-model-licensing">Hosted API &amp; Sovereign Model Licensing</a> ·
+  <a href="#data-provenance--honest-limits">Data &amp; Limits</a>
 </p>
 
 </div>
@@ -34,9 +33,9 @@
 ---
 
 > [!NOTE]
-> **Private Beta & Weight Availability:**
-> **`IceWall-Omni (30B)`** is currently in **Private Beta** for enterprise design partners, Blackfrost subscribers, and Sovereign VPC evaluations. This public repository publishes our **full audited benchmark receipts, stock Meta `Muse-Glimmer-1.5-30B` baseline comparisons, raw per-decision JSONL prediction traces (`2,170` records / `5,200` decisions + `8` frontier OpenRouter rivals), live enterprise `locate` traces, and zero-dependency offline verification code** so anyone can audit every claim before requesting access.
-> Model weights (`BF16` / `FP8` / `NVFP4`) remain private commercial / Sovereign VPC artifacts (`support@blackfrostai.com`).
+> **IceWall-Omni is available through the [hosted API](https://icewall.blackfrostai.com/docs/quickstart).** For a private deployment in your own cloud or on premises, [request a Sovereign Model Licensing consultation](https://icewall.blackfrostai.com/#licensing).
+>
+> This repository contains benchmark results, synthetic traces and offline verification tools. IceWall-Omni 30B weights remain private. See the [repository and model license](LICENSE).
 
 ---
 
@@ -49,7 +48,7 @@ Modern enterprises run autonomous workflows 24/7 across payments, accounts payab
 - **~37–43 ms GPU median latency · `0` output tokens:** Evaluates `8` to `20` independent business, compliance, and security policies in one forward pass (`$0.03 / 1M` input · `$0.003 / 1M` cached · `$0.00` output · included for active Blackfrost subscribers).
 - **Exact Evidence Attribution (`locate`):** Highlights the exact offending sentence, routing clause, discount redline, shell exfil command, or hidden HTML prompt injection alongside calibrated probabilities.
 - **Zero Cross-Question Bleed:** Isolated readouts achieve `0.000000` offline greedy bleed (`<= 2e-6` live BF16 serving rounding even when paired with an adversarial prompt-injection sibling).
-- **Strict Zero Data Retention (`0 days`):** Hosted beta API traffic is evaluated in memory and never logged or trained on; single-GPU `BF16` / `FP8` / `NVFP4` appliances deploy inside customer VPCs with zero egress.
+- **Zero-day decision payload retention.** The hosted API processes raw decision inputs in memory and discards them during the request. Receipts retain metadata, including an input digest. [Review the retention details](docs/DATA_PROVENANCE_AND_PRIVACY.md).
 
 ---
 
@@ -153,20 +152,25 @@ Every line in [`traces/live_enterprise_and_locate/omni_live_traces.jsonl`](trace
 
 ---
 
-## Private Beta API & Sovereign VPC
+## Hosted API and Sovereign Model Licensing
 
-Client examples live under [`examples/`](examples/) (`curl_decisions_quickstart.sh`, `python_enterprise_barrier.py`, `typescript_decisions_client.ts`) alongside the live probe [`eval/isolation_and_symmetry_probe.py`](eval/isolation_and_symmetry_probe.py):
+| Deployment | Where IceWall runs | Get started |
+|---|---|---|
+| Hosted API | Blackfrost hosts the model. Use `/api/v1/decisions` or `/api/v1/systemone` with a server-side key. | [Follow the quickstart](https://icewall.blackfrostai.com/docs/quickstart) |
+| Reserved capacity | Blackfrost reserves capacity for your workload. | [Request an enterprise briefing](https://icewall.blackfrostai.com/) |
+| Sovereign Model Licensing | Run the single-GPU appliance in your own VPC, on premises or in an air-gapped environment. | [Request a licensing consultation](https://icewall.blackfrostai.com/#licensing) |
 
-```bash
-# Run the live isolation & symmetry probe with a Private Beta API key
-BLACKFROST_API_KEY=bf_live_... python3 eval/isolation_and_symmetry_probe.py
-```
+### Private deployment
 
-| Deployment Option | Status | Planned Economics | Controls |
-|---|---|---|---|
-| **Hosted Cloud API** (`/api/v1/decisions`, `/api/v1/systemone`) | Private Beta | `$0.03 / 1M` input · `$0.003 / 1M` cached · `$0.00` output *(included for active Blackfrost subscribers)* | Strict `0-day` ZDR, calibrated `locate` spans |
-| **Enterprise Cloud** | Design Partners | Reserved concurrency lanes | Dedicated RPM isolation, SSO/SCIM, dual-audience audit trail, modular Domain Packs |
-| **Sovereign VPC Appliance** | Commercial License | Annual single-GPU license | `BF16` / `FP8` / `NVFP4` inside customer AWS/GCP/Azure/on-prem, zero external egress |
+Blackfrost offers annual commercial licenses by consultation. A bank can discuss running payment checks inside its network. An agency can review a disconnected deployment for its help desk. Bring a public description of the workflow, the deployment environment and your support requirements. Keep customer records, credentials and sensitive government information out of the form.
+
+The consultation covers deployment scope, hardware, updates and support. The appliance supports `BF16`, `FP8` and `NVFP4` configurations. Direct access to model weights requires separate approval and negotiated terms. [Review self-hosting requirements](https://icewall.blackfrostai.com/docs/self-hosting).
+
+New commercial agreements incorporating [Section 2.1 of the commercial terms](LICENSE) exclude Anthropic and parties acting on its behalf. The Apache 2.0 terms for public tools, documentation and benchmark materials remain unchanged.
+
+### Developer resources
+
+Use the [Decisions API reference](https://icewall.blackfrostai.com/docs/decisions-api) for hosted requests, authentication and IP restrictions. The [client examples](examples/) and [isolation and symmetry probe](eval/isolation_and_symmetry_probe.py) illustrate the model interface used in the benchmark traces.
 
 ---
 

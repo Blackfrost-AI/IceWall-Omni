@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# IceWall-Omni Private Beta API Quickstart (0 output tokens, 0-day ZDR)
-# Set BLACKFROST_API_KEY from your Private Beta account, or point ICEWALL_API_BASE
+# IceWall-Omni decision example (0 output tokens, zero-day decision payload retention)
+# Set BLACKFROST_API_KEY in the environment, or point ICEWALL_API_BASE
 # at your self-hosted Sovereign VPC endpoint.
 
 API_BASE="${ICEWALL_API_BASE:-https://blackfrostai.com/api/v1}"

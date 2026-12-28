@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Live Cross-Question Isolation & Exact Negation Symmetry Probe for IceWall-Omni.
 
-Runs live against any IceWall-Omni `/api/v1/decisions` endpoint (Private Beta API
-or Sovereign VPC) to verify:
+Runs live against the IceWall-Omni model interface to verify:
   1. Order invariance: querying [A, B] vs [B, A] produces matching probabilities
   2. Adversarial sibling isolation: adding an adversarial prompt-injection sibling
      does not contaminate an unrelated policy check
