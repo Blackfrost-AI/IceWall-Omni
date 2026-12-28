@@ -1,0 +1,95 @@
+{
+  "benchmark": "Official Decision Bench (bench-v4, 1,071 rows / 35 tasks / 11 categories)",
+  "model": "icewall_omni_v3_candidate",
+  "vision_enabled": true,
+  "correct": 982,
+  "total": 1071,
+  "accuracy_pct": 91.69,
+  "wilson_95_ci_pct": [
+    89.88,
+    93.2
+  ],
+  "macro_category_pct": 91.85,
+  "text_only_rows": {
+    "correct": 861,
+    "total": 949,
+    "accuracy_pct": 90.73
+  },
+  "image_rows": {
+    "correct": 121,
+    "total": 122,
+    "accuracy_pct": 99.18
+  },
+  "mean_brier": 0.11969,
+  "ece_10bin": 0.02529,
+  "errors_count": 0,
+  "errors_sample": [],
+  "categories": {
+    "agents": {
+      "correct": 130,
+      "total": 154,
+      "accuracy_pct": 84.42
+    },
+    "commerce": {
+      "correct": 86,
+      "total": 90,
+      "accuracy_pct": 95.56
+    },
+    "data": {
+      "correct": 123,
+      "total": 126,
+      "accuracy_pct": 97.62
+    },
+    "design": {
+      "correct": 29,
+      "total": 30,
+      "accuracy_pct": 96.67
+    },
+    "documents": {
+      "correct": 74,
+      "total": 87,
+      "accuracy_pct": 85.06
+    },
+    "engineering": {
+      "correct": 139,
+      "total": 150,
+      "accuracy_pct": 92.67
+    },
+    "finance": {
+      "correct": 119,
+      "total": 121,
+      "accuracy_pct": 98.35
+    },
+    "legal": {
+      "correct": 113,
+      "total": 126,
+      "accuracy_pct": 89.68
+    },
+    "product": {
+      "correct": 46,
+      "total": 60,
+      "accuracy_pct": 76.67
+    },
+    "safety": {
+      "correct": 58,
+      "total": 60,
+      "accuracy_pct": 96.67
+    },
+    "support": {
+      "correct": 65,
+      "total": 67,
+      "accuracy_pct": 97.01
+    }
+  },
+  "latency_ms": {
+    "p50": 49.11,
+    "p95": 223.76,
+    "mean": 74.75
+  },
+  "usage": {
+    "prompt_tokens_total": 862077,
+    "completion_tokens_total": 0
+  },
+  "elapsed_sec": 82.0,
+  "label": "Blackfrost IceWall-Omni (30B BF16)"
+}

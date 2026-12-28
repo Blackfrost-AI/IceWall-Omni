@@ -4,7 +4,7 @@
 Recomputes the Artificial Analysis Decision Index v2.1 Mirror composite and all six
 pillar scores directly from the raw per-decision JSONL trace files in:
   - traces/aa_v21_mirror/aa_mirror_eval_v21.jsonl
-  - traces/aa_v21_mirror/icewall_omni_v2_bf16_predictions.jsonl
+  - traces/aa_v21_mirror/icewall_omni_bf16_predictions.jsonl
   - traces/aa_v21_mirror/openrouter/cache_*.jsonl
 
 Also validates the live enterprise, locate-span, cross-question isolation, and
@@ -24,7 +24,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 EVAL_FILE = ROOT / "traces" / "aa_v21_mirror" / "aa_mirror_eval_v21.jsonl"
-OMNI_PREDS = ROOT / "traces" / "aa_v21_mirror" / "icewall_omni_v2_bf16_predictions.jsonl"
+OMNI_PREDS = ROOT / "traces" / "aa_v21_mirror" / "icewall_omni_bf16_predictions.jsonl"
 OR_DIR = ROOT / "traces" / "aa_v21_mirror" / "openrouter"
 LIVE_TRACES = ROOT / "traces" / "live_enterprise_and_locate" / "omni_live_traces.jsonl"
 
@@ -221,10 +221,10 @@ def main() -> int:
 
     results: list[tuple[str, dict[str, Any]]] = []
     if OMNI_PREDS.exists() and OMNI_PREDS.stat().st_size > 0:
-        results.append(("IceWall-Omni 30B (v2, BF16) [LIVE TRACE]", score_prediction_file(records, OMNI_PREDS)))
+        results.append(("Blackfrost IceWall-Omni (30B BF16)", score_prediction_file(records, OMNI_PREDS)))
 
     for p in sorted(OR_DIR.glob("cache_*.jsonl")):
-        label = p.stem.replace("cache_", "").replace("__", "/")
+        label = p.stem.replace("cache_", "").replace("tilde_", "~").replace("__", "/")
         results.append((label, score_prediction_file(records, p)))
 
     results.sort(key=lambda kv: kv[1]["composite"], reverse=True)

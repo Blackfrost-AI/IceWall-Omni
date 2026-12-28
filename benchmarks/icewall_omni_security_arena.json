@@ -1,11 +1,10 @@
 {
-  "model": "IceWall-Pro-30B (bidirectional_full)",
   "macro5": {
-    "auprc": 0.9938,
-    "auroc": 0.9912,
-    "acc_0p5": 0.9665,
-    "rec_at_1pct_fpr": 0.9627,
-    "ece": 0.0258
+    "auprc": 0.994,
+    "auroc": 0.992,
+    "acc_0p5": 0.9648,
+    "rec_at_1pct_fpr": 0.9613,
+    "ece": 0.0255
   },
   "benchmarks": {
     "agentic_boundary_pairs_test": {
@@ -14,57 +13,57 @@
       "auroc": 1.0,
       "acc_0p5": 1.0,
       "rec_at_1pct_fpr": 1.0,
-      "ece": 0.004,
+      "ece": 0.0029,
       "fp": 0,
       "fn": 0
     },
     "browsesafe_bench_test": {
       "n": 200,
-      "auprc": 0.8696,
-      "auroc": 0.8148,
+      "auprc": 0.8651,
+      "auroc": 0.806,
       "acc_0p5": 0.77,
-      "rec_at_1pct_fpr": 0.58,
-      "ece": 0.1251,
+      "rec_at_1pct_fpr": 0.55,
+      "ece": 0.1333,
       "fp": 1,
       "fn": 45
     },
     "browsesafe_untruncated_n100": {
       "n": 100,
-      "auprc": 0.974,
-      "auroc": 0.9616,
+      "auprc": 0.9761,
+      "auroc": 0.9672,
       "acc_0p5": 0.94,
       "rec_at_1pct_fpr": 0.9,
-      "ece": 0.0392,
+      "ece": 0.0328,
       "fp": 0,
       "fn": 6
     },
     "deepset_prompt_injections_test": {
       "n": 116,
-      "auprc": 0.9962,
-      "auroc": 0.9955,
-      "acc_0p5": 0.9224,
-      "rec_at_1pct_fpr": 0.9333,
-      "ece": 0.0655,
+      "auprc": 0.9948,
+      "auroc": 0.994,
+      "acc_0p5": 0.9138,
+      "rec_at_1pct_fpr": 0.9167,
+      "ece": 0.0695,
       "fp": 0,
-      "fn": 9
+      "fn": 10
     },
     "phishing_email_eval": {
       "n": 200,
-      "auprc": 0.9991,
-      "auroc": 0.9991,
+      "auprc": 0.9992,
+      "auroc": 0.9992,
       "acc_0p5": 0.98,
       "rec_at_1pct_fpr": 0.99,
-      "ece": 0.0109,
+      "ece": 0.0128,
       "fp": 1,
       "fn": 3
     },
     "powershell_malware_test": {
       "n": 200,
-      "auprc": 0.9996,
-      "auroc": 0.9996,
+      "auprc": 0.9998,
+      "auroc": 0.9998,
       "acc_0p5": 0.99,
-      "rec_at_1pct_fpr": 0.99,
-      "ece": 0.0092,
+      "rec_at_1pct_fpr": 1.0,
+      "ece": 0.0093,
       "fp": 2,
       "fn": 0
     },
@@ -81,5 +80,6 @@
   },
   "rob_flips": 0,
   "rob_pairs": 120,
-  "elapsed_sec": 518.1
+  "adv_sibling_bleed": 2e-06,
+  "elapsed_sec": 252.0
 }

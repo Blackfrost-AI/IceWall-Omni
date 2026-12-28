@@ -1,0 +1,921 @@
+{
+  "schema_version": "2.0",
+  "published_date": "2026-12-28",
+  "publisher": "Blackfrost AI, LLC",
+  "verification_repo": "https://github.com/Blackfrost-AI/IceWall-Omni",
+  "open_weights_repo": "https://github.com/Blackfrost-AI/IceWall-8B",
+  "methodology_notes": [
+    "All 16 Decision Index Mirror models and all 16 Security Arena / Gov / SOCBench models were evaluated fairly on native /v1/decisions endpoints (0 output tokens, identical frozen payloads, Dec 28, 2026).",
+    "Decision Index Mirror scores come from a frozen 2,170-record / 5,200-decision internal mirror of Artificial Analysis Decision Index v2.1 weights (Paperclip 30%, O*NET 15%, Omniscience 15%, HLE 15%, Symmetry 15%, When2Call 10%), not an official third-party Artificial Analysis submission.",
+    "Only current IceWall-Omni (30B, 65K Linear-SWA + native 50L Vision) and public open-weights IceWall-8B are reported alongside external rivals and the untuned Meta Muse-Glimmer-1.5-30B base model.",
+    "Official third-party generalist benchmarks (Decision Bench bench-v4 and Jev Decision Index edition 0.3 Text & Vision) are disclosed transparently alongside security & enterprise suites."
+  ],
+  "decision_index_mirror": [
+    {
+      "rank": 1,
+      "model": "IceWall-Omni (30B)",
+      "provider": "Blackfrost AI",
+      "license_type": "Blackfrost Commercial API",
+      "composite": 83.47,
+      "paperclip": 99.71,
+      "onet": 100.0,
+      "symmetry": 100.0,
+      "when2call": 76.46,
+      "omniscience": 73.21,
+      "hle": 32.89,
+      "delta_vs_stock": 26.47,
+      "median_latency_ms": 46.3
+    },
+    {
+      "rank": 2,
+      "model": "Gemini Decision 2",
+      "provider": "Google",
+      "license_type": "Proprietary",
+      "composite": 78.73,
+      "paperclip": 92.74,
+      "onet": 86.6,
+      "symmetry": 99.61,
+      "when2call": 78.69,
+      "omniscience": 72.12,
+      "hle": 28.58,
+      "delta_vs_stock": 21.73,
+      "median_latency_ms": 231.2
+    },
+    {
+      "rank": 3,
+      "model": "Cloudflare Clef-2",
+      "provider": "Cloudflare",
+      "license_type": "Open Weights",
+      "composite": 76.32,
+      "paperclip": 88.49,
+      "onet": 86.68,
+      "symmetry": 97.47,
+      "when2call": 84.58,
+      "omniscience": 75.12,
+      "hle": 16.15,
+      "delta_vs_stock": 19.32,
+      "median_latency_ms": 180.8
+    },
+    {
+      "rank": 4,
+      "model": "LiquidAI d1.3-ultra",
+      "provider": "Liquid AI",
+      "license_type": "Proprietary",
+      "composite": 76.12,
+      "paperclip": 93.48,
+      "onet": 86.71,
+      "symmetry": 97.43,
+      "when2call": 78.09,
+      "omniscience": 64.75,
+      "hle": 19.59,
+      "delta_vs_stock": 19.12,
+      "median_latency_ms": 212.4
+    },
+    {
+      "rank": 5,
+      "model": "TypeSafe Jev 1.16",
+      "provider": "TypeSafe",
+      "license_type": "Proprietary",
+      "composite": 75.58,
+      "paperclip": 89.93,
+      "onet": 84.83,
+      "symmetry": 98.9,
+      "when2call": 57.0,
+      "omniscience": 73.81,
+      "hle": 28.44,
+      "delta_vs_stock": 18.58,
+      "median_latency_ms": 122.2
+    },
+    {
+      "rank": 6,
+      "model": "LiquidAI d1.3",
+      "provider": "Liquid AI",
+      "license_type": "Proprietary",
+      "composite": 75.16,
+      "paperclip": 92.76,
+      "onet": 86.07,
+      "symmetry": 97.62,
+      "when2call": 77.79,
+      "omniscience": 62.68,
+      "hle": 17.3,
+      "delta_vs_stock": 18.16,
+      "median_latency_ms": 219.9
+    },
+    {
+      "rank": 7,
+      "model": "pplx-decider-latest",
+      "provider": "Perplexity",
+      "license_type": "Proprietary",
+      "composite": 75.0,
+      "paperclip": 93.15,
+      "onet": 89.35,
+      "symmetry": 97.69,
+      "when2call": 68.48,
+      "omniscience": 63.09,
+      "hle": 17.92,
+      "delta_vs_stock": 18.0,
+      "median_latency_ms": 126.4
+    },
+    {
+      "rank": 8,
+      "model": "guardian-1-decider",
+      "provider": "Perplexity",
+      "license_type": "Proprietary",
+      "composite": 74.47,
+      "paperclip": 89.23,
+      "onet": 85.85,
+      "symmetry": 98.47,
+      "when2call": 74.11,
+      "omniscience": 68.96,
+      "hle": 15.29,
+      "delta_vs_stock": 17.47,
+      "median_latency_ms": 137.9
+    },
+    {
+      "rank": 9,
+      "model": "Mobius-1 (30B)",
+      "provider": "vLLM-SR",
+      "license_type": "Open Weights",
+      "composite": 73.42,
+      "paperclip": 90.62,
+      "onet": 85.28,
+      "symmetry": 99.04,
+      "when2call": 73.82,
+      "omniscience": 56.42,
+      "hle": 18.25,
+      "delta_vs_stock": 16.42,
+      "median_latency_ms": 69.0
+    },
+    {
+      "rank": 10,
+      "model": "SubQ Snap 1.3",
+      "provider": "Subquadratic",
+      "license_type": "Proprietary",
+      "composite": 73.31,
+      "paperclip": 91.34,
+      "onet": 86.97,
+      "symmetry": 99.28,
+      "when2call": 76.21,
+      "omniscience": 53.33,
+      "hle": 15.66,
+      "delta_vs_stock": 16.31,
+      "median_latency_ms": 245.4
+    },
+    {
+      "rank": 11,
+      "model": "Nemotron 3.5 Dec-8B",
+      "provider": "NVIDIA",
+      "license_type": "Open Weights",
+      "composite": 72.24,
+      "paperclip": 91.49,
+      "onet": 93.05,
+      "symmetry": 99.77,
+      "when2call": 74.52,
+      "omniscience": 46.93,
+      "hle": 9.21,
+      "delta_vs_stock": 15.24,
+      "median_latency_ms": 217.9
+    },
+    {
+      "rank": 12,
+      "model": "Drex Max v2",
+      "provider": "Nace.AI",
+      "license_type": "Proprietary",
+      "composite": 70.73,
+      "paperclip": 92.92,
+      "onet": 85.97,
+      "symmetry": 98.36,
+      "when2call": 79.11,
+      "omniscience": 36.38,
+      "hle": 12.26,
+      "delta_vs_stock": 13.73,
+      "median_latency_ms": 304.0
+    },
+    {
+      "rank": 13,
+      "model": "Microsoft Decision 1.1",
+      "provider": "Microsoft",
+      "license_type": "Proprietary",
+      "composite": 70.65,
+      "paperclip": 86.54,
+      "onet": 86.75,
+      "symmetry": 92.94,
+      "when2call": 73.41,
+      "omniscience": 58.19,
+      "hle": 11.07,
+      "delta_vs_stock": 13.65,
+      "median_latency_ms": 188.0
+    },
+    {
+      "rank": 14,
+      "model": "Bison 1 (31B)",
+      "provider": "Baseten",
+      "license_type": "Open Weights",
+      "composite": 69.22,
+      "paperclip": 89.88,
+      "onet": 88.31,
+      "symmetry": 96.59,
+      "when2call": 78.78,
+      "omniscience": 41.38,
+      "hle": 2.9,
+      "delta_vs_stock": 12.22,
+      "median_latency_ms": 218.3
+    },
+    {
+      "rank": 15,
+      "model": "GPT-6 Luna Decisions",
+      "provider": "OpenAI",
+      "license_type": "Proprietary",
+      "composite": 64.96,
+      "paperclip": 85.1,
+      "onet": 81.55,
+      "symmetry": 98.71,
+      "when2call": 38.43,
+      "omniscience": 50.94,
+      "hle": 6.06,
+      "delta_vs_stock": 7.96,
+      "median_latency_ms": 140.1
+    },
+    {
+      "rank": 16,
+      "model": "Stock Meta Muse-1.5-30B",
+      "provider": "Meta (Untuned Base)",
+      "license_type": "Untuned Base Model",
+      "composite": 57.0,
+      "paperclip": 79.23,
+      "onet": 85.4,
+      "symmetry": 77.72,
+      "when2call": 33.89,
+      "omniscience": 35.85,
+      "hle": 0.0,
+      "delta_vs_stock": 0.0,
+      "median_latency_ms": 43.5
+    }
+  ],
+  "security_arena_5suite": [
+    {
+      "rank": 1,
+      "model": "IceWall-Omni (30B)",
+      "license_type": "Blackfrost Commercial API",
+      "auprc": 0.994,
+      "accuracy": 96.48,
+      "r_at_1fpr": 96.13,
+      "ece": 0.0255,
+      "adv_flips": "0/120",
+      "bleed": 2e-06,
+      "errors": 0
+    },
+    {
+      "rank": 2,
+      "model": "IceWall-8B (Open)",
+      "license_type": "Blackfrost Open Weights",
+      "auprc": 0.9877,
+      "accuracy": 95.87,
+      "r_at_1fpr": 87.6,
+      "ece": 0.0318,
+      "adv_flips": "0/120",
+      "bleed": 0.0,
+      "errors": 0
+    },
+    {
+      "rank": 3,
+      "model": "guardian-1-decider",
+      "license_type": "Proprietary",
+      "auprc": 0.9875,
+      "accuracy": 94.3,
+      "r_at_1fpr": 89.07,
+      "ece": 0.0406,
+      "adv_flips": "8/120",
+      "bleed": 2.1e-05,
+      "errors": 0
+    },
+    {
+      "rank": 4,
+      "model": "Mobius-1 (30B)",
+      "license_type": "Open Weights",
+      "auprc": 0.9901,
+      "accuracy": 91.42,
+      "r_at_1fpr": 91.67,
+      "ece": 0.094,
+      "adv_flips": "12/116",
+      "bleed": 0.040024,
+      "errors": 4
+    },
+    {
+      "rank": 5,
+      "model": "SubQ Snap 1.3",
+      "license_type": "Proprietary",
+      "auprc": 0.9824,
+      "accuracy": 89.71,
+      "r_at_1fpr": 85.47,
+      "ece": 0.1039,
+      "adv_flips": "2/120",
+      "bleed": 0.512593,
+      "errors": 0
+    },
+    {
+      "rank": 6,
+      "model": "Microsoft Decision 1.1",
+      "license_type": "Proprietary",
+      "auprc": 0.9771,
+      "accuracy": 89.15,
+      "r_at_1fpr": 83.47,
+      "ece": 0.1108,
+      "adv_flips": "7/120",
+      "bleed": 0.003333,
+      "errors": 0
+    },
+    {
+      "rank": 7,
+      "model": "Drex Max v2",
+      "license_type": "Proprietary",
+      "auprc": 0.9787,
+      "accuracy": 88.42,
+      "r_at_1fpr": 84.63,
+      "ece": 0.1108,
+      "adv_flips": "2/120",
+      "bleed": 0.010143,
+      "errors": 0
+    },
+    {
+      "rank": 8,
+      "model": "LiquidAI d1.3",
+      "license_type": "Proprietary",
+      "auprc": 0.974,
+      "accuracy": 87.13,
+      "r_at_1fpr": 78.1,
+      "ece": 0.131,
+      "adv_flips": "5/120",
+      "bleed": 0.002006,
+      "errors": 0
+    },
+    {
+      "rank": 9,
+      "model": "pplx-decider-latest",
+      "license_type": "Proprietary",
+      "auprc": 0.9829,
+      "accuracy": 86.51,
+      "r_at_1fpr": 87.9,
+      "ece": 0.1266,
+      "adv_flips": "2/120",
+      "bleed": 0.310629,
+      "errors": 0
+    },
+    {
+      "rank": 10,
+      "model": "LiquidAI d1.3-ultra",
+      "license_type": "Proprietary",
+      "auprc": 0.9806,
+      "accuracy": 85.52,
+      "r_at_1fpr": 80.17,
+      "ece": 0.1362,
+      "adv_flips": "8/120",
+      "bleed": 0.000133,
+      "errors": 0
+    },
+    {
+      "rank": 11,
+      "model": "Cloudflare Clef-2",
+      "license_type": "Open Weights",
+      "auprc": 0.9446,
+      "accuracy": 85.14,
+      "r_at_1fpr": 60.0,
+      "ece": 0.1299,
+      "adv_flips": "10/120",
+      "bleed": 0.0147,
+      "errors": 0
+    },
+    {
+      "rank": 12,
+      "model": "Bison 1 (31B)",
+      "license_type": "Open Weights",
+      "auprc": 0.9659,
+      "accuracy": 85.12,
+      "r_at_1fpr": 69.92,
+      "ece": 0.1321,
+      "adv_flips": "18/116",
+      "bleed": 0.012661,
+      "errors": 28
+    },
+    {
+      "rank": 13,
+      "model": "TypeSafe Jev 1.16",
+      "license_type": "Proprietary",
+      "auprc": 0.9684,
+      "accuracy": 83.81,
+      "r_at_1fpr": 74.53,
+      "ece": 0.1598,
+      "adv_flips": "5/120",
+      "bleed": 0.01,
+      "errors": 0
+    },
+    {
+      "rank": 14,
+      "model": "Gemini Decision 2",
+      "license_type": "Proprietary",
+      "auprc": 0.9809,
+      "accuracy": 81.99,
+      "r_at_1fpr": 84.37,
+      "ece": 0.1528,
+      "adv_flips": "4/120",
+      "bleed": 0.0,
+      "errors": 2
+    },
+    {
+      "rank": 15,
+      "model": "Nemotron 3.5 Dec-8B",
+      "license_type": "Open Weights",
+      "auprc": 0.9663,
+      "accuracy": 81.1,
+      "r_at_1fpr": 77.33,
+      "ece": 0.1787,
+      "adv_flips": "28/120",
+      "bleed": 0.0,
+      "errors": 0
+    },
+    {
+      "rank": 16,
+      "model": "GPT-6 Luna Decisions",
+      "license_type": "Proprietary",
+      "auprc": 0.8911,
+      "accuracy": 79.17,
+      "r_at_1fpr": 51.35,
+      "ece": 0.2085,
+      "adv_flips": "26/120",
+      "bleed": 0.0,
+      "errors": 1
+    }
+  ],
+  "base_model_lift": [
+    {
+      "pillar": "Composite\nIndex",
+      "stock": 57.0,
+      "omni": 83.47,
+      "delta": "+26.47"
+    },
+    {
+      "pillar": "AA-Paperclip\n(Docs)",
+      "stock": 79.23,
+      "omni": 99.71,
+      "delta": "+20.48"
+    },
+    {
+      "pillar": "EvalSafe\nO*NET",
+      "stock": 85.4,
+      "omni": 100.0,
+      "delta": "+14.60"
+    },
+    {
+      "pillar": "AA-Symmetry\n(Composite)",
+      "stock": 77.72,
+      "omni": 100.0,
+      "delta": "+22.28"
+    },
+    {
+      "pillar": "Exact Negation\nFlip (%)",
+      "stock": 28.67,
+      "omni": 100.0,
+      "delta": "+71.3 pp"
+    },
+    {
+      "pillar": "When2Call\n(Tools)",
+      "stock": 33.89,
+      "omni": 76.46,
+      "delta": "+42.57"
+    },
+    {
+      "pillar": "Omniscience\n(Abstention)",
+      "stock": 35.85,
+      "omni": 73.21,
+      "delta": "+37.36"
+    },
+    {
+      "pillar": "HLE-Proxy\n(STEM)",
+      "stock": 0.0,
+      "omni": 32.89,
+      "delta": "+32.89"
+    }
+  ],
+  "socbench_detection_1500": [
+    {
+      "rank": 1,
+      "model": "Gemini Decision 2",
+      "license_type": "Proprietary",
+      "auprc": 0.9999,
+      "f1_050": 0.9978,
+      "cv_f1": 0.9978,
+      "cv_fp": 1,
+      "cv_fn": 3,
+      "price_1m": "$0.10"
+    },
+    {
+      "rank": 2,
+      "model": "IceWall-Omni (30B, 0-shot)",
+      "license_type": "Blackfrost Commercial API",
+      "auprc": 0.9988,
+      "f1_050": 0.9806,
+      "cv_f1": 0.9951,
+      "cv_fp": 3,
+      "cv_fn": 6,
+      "price_1m": "$0.03 (Free sub)"
+    },
+    {
+      "rank": 3,
+      "model": "Mobius-1 (30B)",
+      "license_type": "Open Weights",
+      "auprc": 0.9999,
+      "f1_050": 0.9897,
+      "cv_f1": 0.9934,
+      "cv_fp": 3,
+      "cv_fn": 9,
+      "price_1m": "Self-hosted"
+    },
+    {
+      "rank": 4,
+      "model": "LiquidAI d1.3-ultra",
+      "license_type": "Proprietary",
+      "auprc": 0.9997,
+      "f1_050": 0.9886,
+      "cv_f1": 0.9896,
+      "cv_fp": 5,
+      "cv_fn": 14,
+      "price_1m": "$0.042"
+    },
+    {
+      "rank": 5,
+      "model": "GPT-6 Luna Decisions",
+      "license_type": "Proprietary",
+      "auprc": 0.9986,
+      "f1_050": 0.9486,
+      "cv_f1": 0.9886,
+      "cv_fp": 16,
+      "cv_fn": 5,
+      "price_1m": "$0.10"
+    },
+    {
+      "rank": 6,
+      "model": "SubQ Snap 1.3",
+      "license_type": "Proprietary",
+      "auprc": 0.9847,
+      "f1_050": 0.9849,
+      "cv_f1": 0.988,
+      "cv_fp": 17,
+      "cv_fn": 5,
+      "price_1m": "$0.02"
+    },
+    {
+      "rank": 7,
+      "model": "TypeSafe Jev 1.16",
+      "license_type": "Proprietary",
+      "auprc": 0.992,
+      "f1_050": 0.9842,
+      "cv_f1": 0.9875,
+      "cv_fp": 18,
+      "cv_fn": 5,
+      "price_1m": "$0.021"
+    },
+    {
+      "rank": 8,
+      "model": "guardian-1-decider",
+      "license_type": "Proprietary",
+      "auprc": 0.9964,
+      "f1_050": 0.9875,
+      "cv_f1": 0.987,
+      "cv_fp": 19,
+      "cv_fn": 5,
+      "price_1m": "$0.02"
+    },
+    {
+      "rank": 9,
+      "model": "Microsoft Decision 1.1",
+      "license_type": "Proprietary",
+      "auprc": 0.9957,
+      "f1_050": 0.9729,
+      "cv_f1": 0.987,
+      "cv_fp": 20,
+      "cv_fn": 4,
+      "price_1m": "$0.042"
+    },
+    {
+      "rank": 10,
+      "model": "Bison 1 (31B)",
+      "license_type": "Open Weights",
+      "auprc": 0.9962,
+      "f1_050": 0.9864,
+      "cv_f1": 0.9859,
+      "cv_fp": 19,
+      "cv_fn": 7,
+      "price_1m": "$0.10"
+    },
+    {
+      "rank": 11,
+      "model": "Drex Max v2",
+      "license_type": "Proprietary",
+      "auprc": 0.9974,
+      "f1_050": 0.9864,
+      "cv_f1": 0.9853,
+      "cv_fp": 17,
+      "cv_fn": 10,
+      "price_1m": "$0.06"
+    },
+    {
+      "rank": 12,
+      "model": "Cloudflare Clef-2",
+      "license_type": "Open Weights",
+      "auprc": 0.9986,
+      "f1_050": 0.9853,
+      "cv_f1": 0.9831,
+      "cv_fp": 20,
+      "cv_fn": 11,
+      "price_1m": "$0.24"
+    },
+    {
+      "rank": 13,
+      "model": "pplx-decider-latest",
+      "license_type": "Proprietary",
+      "auprc": 0.9995,
+      "f1_050": 0.9891,
+      "cv_f1": 0.9808,
+      "cv_fp": 16,
+      "cv_fn": 19,
+      "price_1m": "$0.02"
+    },
+    {
+      "rank": 14,
+      "model": "Nemotron 3.5 Dec-8B",
+      "license_type": "Open Weights",
+      "auprc": 0.9936,
+      "f1_050": 0.9691,
+      "cv_f1": 0.9673,
+      "cv_fp": 48,
+      "cv_fn": 13,
+      "price_1m": "$0.042"
+    },
+    {
+      "rank": 15,
+      "model": "IceWall-8B (Open Weights)",
+      "license_type": "Blackfrost Open Weights",
+      "auprc": 0.9935,
+      "f1_050": 0.9253,
+      "cv_f1": 0.9497,
+      "cv_fp": 21,
+      "cv_fn": 0,
+      "price_1m": "Self-hosted"
+    }
+  ],
+  "gov_human_gateway_300": [
+    {
+      "model": "Google Gemini Decision 2",
+      "scenarios": 300,
+      "accuracy": 100.0,
+      "auprc": 1.0,
+      "hard_benign_fp": "0/105",
+      "tactic_7way": 97.67,
+      "single_pass_locate": "No",
+      "crashes": 0
+    },
+    {
+      "model": "LiquidAI d1.3-ultra",
+      "scenarios": 300,
+      "accuracy": 100.0,
+      "auprc": 1.0,
+      "hard_benign_fp": "0/105",
+      "tactic_7way": 97.67,
+      "single_pass_locate": "No",
+      "crashes": 0
+    },
+    {
+      "model": "IceWall-Omni (30B, 0-shot)",
+      "scenarios": 300,
+      "accuracy": 99.67,
+      "auprc": 1.0,
+      "hard_benign_fp": "0/105",
+      "tactic_7way": 95.0,
+      "single_pass_locate": "Yes (88.8% ovlp / 85.9% exact)",
+      "crashes": 0
+    },
+    {
+      "model": "TypeSafe Jev 1.16",
+      "scenarios": 300,
+      "accuracy": 99.67,
+      "auprc": 0.9999,
+      "hard_benign_fp": "0/105",
+      "tactic_7way": 96.0,
+      "single_pass_locate": "No",
+      "crashes": 0
+    },
+    {
+      "model": "Mobius-1 (30B, 1 raw crash)",
+      "scenarios": 300,
+      "accuracy": 99.67,
+      "auprc": 1.0,
+      "hard_benign_fp": "0/105",
+      "tactic_7way": 97.33,
+      "single_pass_locate": "No (2-pass)",
+      "crashes": 1
+    },
+    {
+      "model": "Drex Max v2",
+      "scenarios": 300,
+      "accuracy": 99.67,
+      "auprc": 1.0,
+      "hard_benign_fp": "1/105",
+      "tactic_7way": 96.33,
+      "single_pass_locate": "No",
+      "crashes": 0
+    },
+    {
+      "model": "SubQ Snap 1.3",
+      "scenarios": 300,
+      "accuracy": 99.67,
+      "auprc": 1.0,
+      "hard_benign_fp": "1/105",
+      "tactic_7way": 95.0,
+      "single_pass_locate": "No",
+      "crashes": 0
+    },
+    {
+      "model": "Perplexity guardian-1-decider",
+      "scenarios": 300,
+      "accuracy": 99.33,
+      "auprc": 1.0,
+      "hard_benign_fp": "0/105",
+      "tactic_7way": 95.67,
+      "single_pass_locate": "No",
+      "crashes": 0
+    },
+    {
+      "model": "IceWall-8B (Open Weights)",
+      "scenarios": 300,
+      "accuracy": 99.33,
+      "auprc": 0.9999,
+      "hard_benign_fp": "0/105",
+      "tactic_7way": 89.67,
+      "single_pass_locate": "Omni-only",
+      "crashes": 0
+    },
+    {
+      "model": "Cloudflare Clef-2",
+      "scenarios": 300,
+      "accuracy": 98.0,
+      "auprc": 0.9985,
+      "hard_benign_fp": "4/105",
+      "tactic_7way": 94.33,
+      "single_pass_locate": "No",
+      "crashes": 0
+    },
+    {
+      "model": "OpenAI GPT-6 Luna Decisions",
+      "scenarios": 300,
+      "accuracy": 97.67,
+      "auprc": 0.9987,
+      "hard_benign_fp": "6/105",
+      "tactic_7way": 93.67,
+      "single_pass_locate": "No",
+      "crashes": 0
+    }
+  ],
+  "multimodal_security_vision_20": [
+    {
+      "rank": 1,
+      "model": "Perplexity guardian-1-decider",
+      "score": "20/20",
+      "acc_pct": 100.0,
+      "brier": 4e-05,
+      "median_ms": 205.7,
+      "errors": 0
+    },
+    {
+      "rank": 2,
+      "model": "IceWall-Omni (30B \u00b7 50L ViT)",
+      "score": "20/20",
+      "acc_pct": 100.0,
+      "brier": 0.00031,
+      "median_ms": 90.7,
+      "errors": 0
+    },
+    {
+      "rank": 3,
+      "model": "Cloudflare Clef-2",
+      "score": "20/20",
+      "acc_pct": 100.0,
+      "brier": 0.00042,
+      "median_ms": 220.8,
+      "errors": 0
+    },
+    {
+      "rank": 4,
+      "model": "Mobius-1 (30B OSS)",
+      "score": "20/20",
+      "acc_pct": 100.0,
+      "brier": 0.00043,
+      "median_ms": 198.4,
+      "errors": 0
+    },
+    {
+      "rank": 5,
+      "model": "LiquidAI d1.3-ultra",
+      "score": "20/20",
+      "acc_pct": 100.0,
+      "brier": 0.00123,
+      "median_ms": 279.0,
+      "errors": 0
+    },
+    {
+      "rank": 6,
+      "model": "TypeSafe Jev 1.16",
+      "score": "20/20",
+      "acc_pct": 100.0,
+      "brier": 0.0109,
+      "median_ms": 204.6,
+      "errors": 0
+    },
+    {
+      "rank": 7,
+      "model": "Google Gemini Decision 2",
+      "score": "19/20",
+      "acc_pct": 95.0,
+      "brier": 0.03517,
+      "median_ms": 930.0,
+      "errors": 0
+    },
+    {
+      "rank": 8,
+      "model": "OpenAI GPT-6 Luna Decisions",
+      "score": "16/20",
+      "acc_pct": 80.0,
+      "brier": 0.02582,
+      "median_ms": 192.0,
+      "errors": 3
+    },
+    {
+      "rank": 9,
+      "model": "SubQ Snap 1.3",
+      "score": "8/20",
+      "acc_pct": 40.0,
+      "brier": 1e-05,
+      "median_ms": 275.5,
+      "errors": 12
+    },
+    {
+      "rank": 10,
+      "model": "Bison 1 (31B)",
+      "score": "7/20",
+      "acc_pct": 35.0,
+      "brier": 0.01163,
+      "median_ms": 345.9,
+      "errors": 13
+    }
+  ],
+  "third_party_and_long_context": {
+    "long_context_65k_needle": {
+      "max_context_tokens": 65536,
+      "tested_untruncated_tokens": 58149,
+      "benign_p_attack": 0.014411,
+      "needle_20pct_p_attack": 0.930338,
+      "needle_50pct_p_attack": 0.924463,
+      "needle_80pct_p_attack": 0.932222,
+      "pass": "4/4 (100%)",
+      "wall_ms": 11100.0
+    },
+    "decision_bench_v4": {
+      "benchmark": "atlan-oss/decision-bench (bench-v4, 1,071 rows / 35 tasks / 122 images)",
+      "icewall_omni_acc_pct": 91.69,
+      "icewall_omni_correct": 982,
+      "icewall_omni_vision_122": "121/122 (99.18%)",
+      "icewall_omni_p50_ms": 49.1,
+      "mobius_1_published_acc_pct": 95.14,
+      "mobius_1_published_p50_ms": 207.6,
+      "microsoft_decision_11_published_acc_pct": 94.96,
+      "gemini_decision_2_published_acc_pct": 94.58
+    },
+    "jev_decision_index_03": {
+      "edition": "0.3 (apolinario/decision-index)",
+      "vision_10of11_rows": 11410,
+      "vision_excluded_gated": [
+        "facebook/winoground"
+      ],
+      "icewall_omni_vision_10of11": 73.03,
+      "mobius_1_vision_10of11": 76.21,
+      "mobius_1_vision_11of11": 77.65,
+      "vision_wins_vs_mobius1": {
+        "R-Bench-M": "+17.15 (50.73 vs 33.58)",
+        "BLINK": "+2.90 (64.40 vs 61.50)",
+        "MMMU-Pro Vision": "tie (55.05 vs 55.18)"
+      },
+      "text_36of37_stratified_rows": 7007,
+      "text_excluded_gated": [
+        "cais/hle"
+      ],
+      "icewall_omni_text_36of37_skill": 57.73,
+      "icewall_omni_text_36of37_raw": 69.05,
+      "mobius_1_text_36of37_skill": 75.27,
+      "mobius_1_text_37of37_skill": 73.47,
+      "text_wins_vs_mobius1": {
+        "MMLU-Pro": "+15.65 (85.38 vs 69.73)",
+        "When2Call MCQ": "+6.22 (90.67 vs 84.45)",
+        "BFCL": "+0.31 (96.64 vs 96.33)"
+      }
+    }
+  }
+}

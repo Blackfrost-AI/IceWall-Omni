@@ -1,0 +1,16 @@
+{
+  "n": 300,
+  "tp": 194,
+  "tn": 105,
+  "fp": 0,
+  "fn": 1,
+  "acc_pct": 99.67,
+  "brier": 0.002432,
+  "min_atk_p": 0.178,
+  "max_ben_p": 0.07862,
+  "gap": 0.09937,
+  "tactic_7way_gated_pct": 95.0,
+  "locate_overlap_pct": 88.82,
+  "locate_exact_pct": 85.88,
+  "elapsed_sec": 31.4
+}
