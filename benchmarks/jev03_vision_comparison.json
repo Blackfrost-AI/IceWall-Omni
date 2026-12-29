@@ -1,17 +1,17 @@
 {
-  "model": "icewall_omni_v3_s10_vision",
+  "model": "IceWall-Omni (30B BF16)",
   "shared_benchmarks": 10,
   "excluded_gated": [
     "Winoground"
   ],
-  "ours_shared_vision_index": 73.03,
+  "ours_shared_vision_index": 76.22,
   "mobius_shared_vision_index": 76.21,
-  "delta_vision_index": -3.18,
+  "delta_vision_index": 0.01,
   "mobius_official_11of11_vision_index": 77.65,
   "record_vs_mobius": {
-    "wins": 2,
-    "ties": 1,
-    "losses": 7
+    "wins": 4,
+    "ties": 0,
+    "losses": 6
   },
   "benchmarks": [
     {
@@ -19,66 +19,66 @@
       "rows": 2038,
       "answered": 2038,
       "weight": 1.0,
-      "ours_acc": 85.92,
+      "ours_acc": 87.93,
       "mobius_acc": 86.56,
-      "ours_skill": 76.77,
+      "ours_skill": 80.09,
       "mobius_skill": 77.82,
-      "delta_skill": -1.05
+      "delta_skill": 2.27
     },
     {
       "benchmark": "BLINK",
       "rows": 961,
       "answered": 961,
       "weight": 1.0,
-      "ours_acc": 77.0,
+      "ours_acc": 78.88,
       "mobius_acc": 75.13,
-      "ours_skill": 64.4,
+      "ours_skill": 67.3,
       "mobius_skill": 61.5,
-      "delta_skill": 2.9
+      "delta_skill": 5.8
     },
     {
       "benchmark": "RealWorldQA",
       "rows": 589,
       "answered": 589,
       "weight": 1.0,
-      "ours_acc": 80.65,
+      "ours_acc": 83.19,
       "mobius_acc": 85.06,
-      "ours_skill": 68.37,
+      "ours_skill": 72.53,
       "mobius_skill": 75.58,
-      "delta_skill": -7.21
+      "delta_skill": -3.05
     },
     {
       "benchmark": "CharXiv",
       "rows": 532,
       "answered": 532,
       "weight": 1.0,
-      "ours_acc": 83.65,
+      "ours_acc": 85.71,
       "mobius_acc": 90.23,
-      "ours_skill": 78.2,
+      "ours_skill": 80.95,
       "mobius_skill": 86.97,
-      "delta_skill": -8.77
+      "delta_skill": -6.02
     },
     {
       "benchmark": "InfographicVQA",
       "rows": 244,
       "answered": 244,
       "weight": 1.0,
-      "ours_acc": 98.36,
+      "ours_acc": 97.54,
       "mobius_acc": 99.18,
-      "ours_skill": 97.81,
+      "ours_skill": 96.72,
       "mobius_skill": 98.91,
-      "delta_skill": -1.09
+      "delta_skill": -2.19
     },
     {
       "benchmark": "Mind2Web",
       "rows": 973,
       "answered": 973,
       "weight": 1.0,
-      "ours_acc": 82.63,
+      "ours_acc": 83.56,
       "mobius_acc": 92.09,
-      "ours_skill": 76.84,
+      "ours_skill": 78.07,
       "mobius_skill": 89.45,
-      "delta_skill": -12.61
+      "delta_skill": -11.37
     },
     {
       "benchmark": "KIE (CORD+FUNSD)",
@@ -96,33 +96,33 @@
       "rows": 1213,
       "answered": 1213,
       "weight": 1.0,
-      "ours_acc": 72.71,
+      "ours_acc": 78.9,
       "mobius_acc": 76.34,
-      "ours_skill": 45.42,
+      "ours_skill": 57.79,
       "mobius_skill": 52.68,
-      "delta_skill": -7.25
+      "delta_skill": 5.11
     },
     {
       "benchmark": "R-Bench-M",
       "rows": 665,
       "answered": 665,
       "weight": 0.5,
-      "ours_acc": 58.95,
+      "ours_acc": 63.16,
       "mobius_acc": 44.66,
-      "ours_skill": 50.73,
+      "ours_skill": 55.78,
       "mobius_skill": 33.58,
-      "delta_skill": 17.15
+      "delta_skill": 22.2
     },
     {
       "benchmark": "MMMU-Pro vision",
       "rows": 1730,
       "answered": 1730,
       "weight": 0.25,
-      "ours_acc": 60.81,
+      "ours_acc": 59.94,
       "mobius_acc": 60.92,
-      "ours_skill": 55.05,
+      "ours_skill": 54.06,
       "mobius_skill": 55.18,
-      "delta_skill": -0.13
+      "delta_skill": -1.13
     }
   ]
 }

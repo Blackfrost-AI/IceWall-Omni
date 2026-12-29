@@ -1,13 +1,13 @@
 {
-  "model": "Blackfrost IceWall-Omni (30B BF16 + 65K Linear-SWA + 50L Vision)",
-  "aa_decision_index_v21_mirror": 83.47,
-  "aa_decision_index_v21_raw_no_abstain_credit": 83.31,
+  "model": "IceWall-Omni (30B BF16 + 65K Linear-SWA + Joint-Aligned 50L Vision)",
+  "aa_decision_index_v21_mirror": 83.11,
+  "aa_decision_index_v21_raw_no_abstain_credit": 82.71,
   "pillars": {
     "aa_paperclip_30pct": {
       "n": 1800,
-      "acc": 99.83,
-      "brier_chosen": 0.0013,
-      "decision_score": 99.71
+      "acc": 99.89,
+      "brier_chosen": 0.0009,
+      "decision_score": 99.8
     },
     "evalsafe_onet_15pct": {
       "n": 900,
@@ -17,39 +17,39 @@
     },
     "aa_omniscience_15pct": {
       "n": 400,
-      "acc": 81.5,
-      "brier_chosen": 0.0856,
-      "decision_score": 72.94,
-      "abstain_rate": 1.5,
-      "wrong_non_abstain_rate": 17.0,
-      "abstain_aware_score": 73.21
+      "acc": 81.25,
+      "brier_chosen": 0.0891,
+      "decision_score": 72.34,
+      "abstain_rate": 3.5,
+      "wrong_non_abstain_rate": 15.25,
+      "abstain_aware_score": 72.82
     },
     "hle_multichoice_15pct": {
       "n": 400,
-      "acc": 53.25,
-      "brier_chosen": 0.2121,
-      "decision_score": 32.04,
-      "abstain_rate": 8.25,
-      "wrong_non_abstain_rate": 38.5,
-      "abstain_aware_score": 32.89
+      "acc": 48.5,
+      "brier_chosen": 0.198,
+      "decision_score": 28.7,
+      "abstain_rate": 15.75,
+      "wrong_non_abstain_rate": 35.75,
+      "abstain_aware_score": 30.91
     },
     "aa_symmetry_15pct": {
       "n_groups": 150,
       "reorder_prob_score": 100.0,
       "reorder_verdict_match": 100.0,
-      "paraphrase_prob_score": 100.0,
+      "paraphrase_prob_score": 99.99,
       "paraphrase_verdict_match": 100.0,
-      "negation_prob_score": 99.99,
+      "negation_prob_score": 99.98,
       "negation_verdict_flip_exact": 100.0,
-      "symmetry_score": 100.0
+      "symmetry_score": 99.99
     },
     "when2call_10pct": {
       "n": 500,
-      "acc": 86.4,
-      "brier_chosen": 0.0994,
-      "decision_score": 76.46
+      "acc": 86.2,
+      "brier_chosen": 0.1005,
+      "decision_score": 76.15
     }
   },
-  "latency_ms_p50": 46.32,
-  "elapsed_sec": 120.7
+  "latency_ms_p50": 43.62,
+  "elapsed_sec": 120.6
 }

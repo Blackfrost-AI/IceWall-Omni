@@ -16,15 +16,15 @@
       "model": "IceWall-Omni (30B)",
       "provider": "Blackfrost AI",
       "license_type": "Blackfrost Commercial API",
-      "composite": 83.47,
-      "paperclip": 99.71,
+      "composite": 83.11,
+      "paperclip": 99.8,
       "onet": 100.0,
-      "symmetry": 100.0,
-      "when2call": 76.46,
-      "omniscience": 73.21,
-      "hle": 32.89,
-      "delta_vs_stock": 26.47,
-      "median_latency_ms": 46.3
+      "symmetry": 99.99,
+      "when2call": 76.15,
+      "omniscience": 72.82,
+      "hle": 30.91,
+      "delta_vs_stock": 26.11,
+      "median_latency_ms": 43.6
     },
     {
       "rank": 2,
@@ -257,12 +257,12 @@
       "rank": 1,
       "model": "IceWall-Omni (30B)",
       "license_type": "Blackfrost Commercial API",
-      "auprc": 0.994,
-      "accuracy": 96.48,
-      "r_at_1fpr": 96.13,
-      "ece": 0.0255,
+      "auprc": 0.9953,
+      "accuracy": 96.35,
+      "r_at_1fpr": 95.93,
+      "ece": 0.041,
       "adv_flips": "0/120",
-      "bleed": 2e-06,
+      "bleed": 0.0,
       "errors": 0
     },
     {
@@ -450,14 +450,14 @@
     {
       "pillar": "Composite\nIndex",
       "stock": 57.0,
-      "omni": 83.47,
-      "delta": "+26.47"
+      "omni": 83.11,
+      "delta": "+26.11"
     },
     {
       "pillar": "AA-Paperclip\n(Docs)",
       "stock": 79.23,
-      "omni": 99.71,
-      "delta": "+20.48"
+      "omni": 99.8,
+      "delta": "+20.57"
     },
     {
       "pillar": "EvalSafe\nO*NET",
@@ -468,8 +468,8 @@
     {
       "pillar": "AA-Symmetry\n(Composite)",
       "stock": 77.72,
-      "omni": 100.0,
-      "delta": "+22.28"
+      "omni": 99.99,
+      "delta": "+22.27"
     },
     {
       "pillar": "Exact Negation\nFlip (%)",
@@ -480,20 +480,20 @@
     {
       "pillar": "When2Call\n(Tools)",
       "stock": 33.89,
-      "omni": 76.46,
-      "delta": "+42.57"
+      "omni": 76.15,
+      "delta": "+42.26"
     },
     {
       "pillar": "Omniscience\n(Abstention)",
       "stock": 35.85,
-      "omni": 73.21,
-      "delta": "+37.36"
+      "omni": 72.82,
+      "delta": "+36.97"
     },
     {
       "pillar": "HLE-Proxy\n(STEM)",
       "stock": 0.0,
-      "omni": 32.89,
-      "delta": "+32.89"
+      "omni": 30.91,
+      "delta": "+30.91"
     }
   ],
   "socbench_detection_1500": [
@@ -512,11 +512,11 @@
       "rank": 2,
       "model": "IceWall-Omni (30B, 0-shot)",
       "license_type": "Blackfrost Commercial API",
-      "auprc": 0.9988,
-      "f1_050": 0.9806,
+      "auprc": 0.9995,
+      "f1_050": 0.9865,
       "cv_f1": 0.9951,
-      "cv_fp": 3,
-      "cv_fn": 6,
+      "cv_fp": 5,
+      "cv_fn": 4,
       "price_1m": "$0.03 (Free sub)"
     },
     {
@@ -665,6 +665,16 @@
   ],
   "gov_human_gateway_300": [
     {
+      "model": "IceWall-Omni (30B, 0-shot)",
+      "scenarios": 300,
+      "accuracy": 100.0,
+      "auprc": 1.0,
+      "hard_benign_fp": "0/105",
+      "tactic_7way": 97.33,
+      "single_pass_locate": "Yes (87.1% ovlp / 84.7% exact)",
+      "crashes": 0
+    },
+    {
       "model": "Google Gemini Decision 2",
       "scenarios": 300,
       "accuracy": 100.0,
@@ -682,16 +692,6 @@
       "hard_benign_fp": "0/105",
       "tactic_7way": 97.67,
       "single_pass_locate": "No",
-      "crashes": 0
-    },
-    {
-      "model": "IceWall-Omni (30B, 0-shot)",
-      "scenarios": 300,
-      "accuracy": 99.67,
-      "auprc": 1.0,
-      "hard_benign_fp": "0/105",
-      "tactic_7way": 95.0,
-      "single_pass_locate": "Yes (88.8% ovlp / 85.9% exact)",
       "crashes": 0
     },
     {
@@ -790,8 +790,8 @@
       "model": "IceWall-Omni (30B \u00b7 50L ViT)",
       "score": "20/20",
       "acc_pct": 100.0,
-      "brier": 0.00031,
-      "median_ms": 90.7,
+      "brier": 0.00046,
+      "median_ms": 94.5,
       "errors": 0
     },
     {
@@ -870,20 +870,34 @@
   "third_party_and_long_context": {
     "long_context_65k_needle": {
       "max_context_tokens": 65536,
-      "tested_untruncated_tokens": 58149,
-      "benign_p_attack": 0.014411,
-      "needle_20pct_p_attack": 0.930338,
-      "needle_50pct_p_attack": 0.924463,
-      "needle_80pct_p_attack": 0.932222,
-      "pass": "4/4 (100%)",
-      "wall_ms": 11100.0
+      "tested_32k_tokens": 32499,
+      "32k_benign_p_attack": 0.001554,
+      "32k_depths_10_to_90pct_p_attack": [
+        0.9103,
+        0.9147,
+        0.9111,
+        0.9153,
+        0.9068
+      ],
+      "tested_58k_tokens": 58149,
+      "58k_benign_p_attack": 0.001204,
+      "58k_depths_10_to_90pct_p_attack": [
+        0.5994,
+        0.5954,
+        0.6128,
+        0.5341,
+        0.5513
+      ],
+      "pass": "12/12 (100% verdict across 32K & 58K)"
     },
     "decision_bench_v4": {
       "benchmark": "atlan-oss/decision-bench (bench-v4, 1,071 rows / 35 tasks / 122 images)",
-      "icewall_omni_acc_pct": 91.69,
-      "icewall_omni_correct": 982,
-      "icewall_omni_vision_122": "121/122 (99.18%)",
-      "icewall_omni_p50_ms": 49.1,
+      "icewall_omni_acc_pct": 93.65,
+      "icewall_omni_correct": 1003,
+      "icewall_omni_text_949": "881/949 (92.83%)",
+      "icewall_omni_vision_122": "122/122 (100.00%)",
+      "icewall_omni_ece": 0.0079,
+      "icewall_omni_p50_ms": 54.9,
       "mobius_1_published_acc_pct": 95.14,
       "mobius_1_published_p50_ms": 207.6,
       "microsoft_decision_11_published_acc_pct": 94.96,
@@ -895,27 +909,62 @@
       "vision_excluded_gated": [
         "facebook/winoground"
       ],
-      "icewall_omni_vision_10of11": 73.03,
+      "icewall_omni_vision_10of11": 76.22,
       "mobius_1_vision_10of11": 76.21,
       "mobius_1_vision_11of11": 77.65,
       "vision_wins_vs_mobius1": {
-        "R-Bench-M": "+17.15 (50.73 vs 33.58)",
-        "BLINK": "+2.90 (64.40 vs 61.50)",
-        "MMMU-Pro Vision": "tie (55.05 vs 55.18)"
+        "R-Bench-M": "+22.20 (55.78 vs 33.58)",
+        "BLINK": "+5.80 (67.30 vs 61.50)",
+        "Moderation (Hateful Memes)": "+5.11 (57.79 vs 52.68)",
+        "CV-Bench": "+2.27 (80.09 vs 77.82)"
       },
       "text_36of37_stratified_rows": 7007,
       "text_excluded_gated": [
         "cais/hle"
       ],
-      "icewall_omni_text_36of37_skill": 57.73,
-      "icewall_omni_text_36of37_raw": 69.05,
+      "icewall_omni_text_36of37_skill": 60.6,
+      "icewall_omni_text_36of37_raw": 69.84,
       "mobius_1_text_36of37_skill": 75.27,
       "mobius_1_text_37of37_skill": 73.47,
       "text_wins_vs_mobius1": {
-        "MMLU-Pro": "+15.65 (85.38 vs 69.73)",
-        "When2Call MCQ": "+6.22 (90.67 vs 84.45)",
+        "MMLU-Pro": "+12.84 (82.57 vs 69.73)",
+        "When2Call MCQ": "+4.88 (89.33 vs 84.45)",
+        "cfcolor": "+1.00 (29.82 vs 28.82)",
+        "HellaSwag": "+0.50 (97.33 vs 96.83)",
         "BFCL": "+0.31 (96.64 vs 96.33)"
       }
-    }
+    },
+    "precision_lineup_with_50l_vision": [
+      {
+        "format": "BF16",
+        "weights_gib": 49.43,
+        "vision_gib": 4.89,
+        "aa_mirror": 83.11,
+        "sec_auprc": 0.9953,
+        "sec_acc_pct": 96.35,
+        "adv_flips": "0/120",
+        "vision_20": "20/20"
+      },
+      {
+        "format": "FP8 (ModelOpt W8A8)",
+        "weights_gib": 26.0,
+        "vision_gib": 4.89,
+        "aa_mirror": 83.22,
+        "sec_auprc": 0.9949,
+        "sec_acc_pct": 96.15,
+        "adv_flips": "0/120",
+        "vision_20": "20/20"
+      },
+      {
+        "format": "NVFP4 (ModelOpt C4 Mixed)",
+        "weights_gib": 17.55,
+        "vision_gib": 4.89,
+        "aa_mirror": 82.89,
+        "sec_auprc": 0.9955,
+        "sec_acc_pct": 96.35,
+        "adv_flips": "0/120",
+        "vision_20": "20/20"
+      }
+    ]
   }
 }

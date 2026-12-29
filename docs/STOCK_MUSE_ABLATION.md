@@ -8,12 +8,12 @@ This technical note documents exactly what Blackfrost AI changed on top of stock
 
 | Layer / Component | Stock `Meta Muse-Glimmer-1.5-30B` | Blackfrost `IceWall-Omni (30B)` |
 |---|---|---|
-| **Attention Mask & Context** | Autoregressive causal decoder (`16K` baseline) | Full **bidirectional attention** (`52/52` pure attention layers, zero Mamba/DeltaNet recurrent state leakage) + **`65,536`-token Linear-SWA chunked SDPA** (`4/4` untruncated security needle-in-a-haystack pass at `58,149` tokens) |
+| **Attention Mask & Context** | Autoregressive causal decoder (`16K` baseline) | Full **bidirectional attention** (`52/52` pure attention layers, zero Mamba/DeltaNet recurrent state leakage) + **`65,536`-token Linear-SWA chunked SDPA** (`12/12` multi-depth needle detection across `32K` & `58K` tokens) |
 | **Parameter Adaptation** | Base chat weights | **`433.0M` FP32 LoRA** (`r=64, α=64`, `416` projections) merged cleanly into BF16 |
-| **Multimodal Vision** | Generative chat VLM | Native **50-layer Vision Tower** preserved byte-exact for single-pass visual security decisions (`20/20` security vision, `0.00031` Brier, `90.7 ms` p50) |
+| **Multimodal Vision** | Generative chat VLM | Joint-aligned native **50-layer Vision Projection** inside isolated `lane_id = 0` (`76.22` Jev `0.3` Vision beating `Mobius-1` `76.21`, `122/122` = `100.0%` Decision Bench multimodal, `20/20` security vision at `0.00046` Brier, `94.5 ms` p50) |
 | **Decision Readout** | Free-text token generation | Dedicated FP32 calibrated **`decision_head`** (logit softcap bypassed + learnable temperature scaling) emitting **`0` output tokens** |
-| **Span Attribution** | None | Dedicated FP32 bilinear **`locate_head`** returning exact character/token spans alongside probabilities in the same single forward pass (`88.8%` span overlap on Gov SocEng 300) |
-| **Multi-Question Isolation** | Sibling questions share causal context | Isolated per-question readouts achieving **`0.000000`** offline greedy bleed (`<= 2e-6` live BF16 serving rounding) |
+| **Span Attribution** | None | Dedicated FP32 bilinear **`locate_head`** returning exact character/token spans alongside probabilities in the same single forward pass (`87.1%` span overlap on Gov SocEng 300) |
+| **Multi-Question Isolation** | Sibling questions share causal context | Isolated per-question readouts achieving **`0.000000`** cross-question bleed even under adversarial sibling priming |
 | **Security Telemetry Bias** | Default chat refusal priors on defensive logs | Refusal-debiased defensive base so live shell, phishing, malware, and fraud payloads evaluate with **`0` refusals** |
 
 ---
@@ -27,21 +27,21 @@ Both models were evaluated on the exact same frozen `aa_mirror_eval_v21.jsonl` d
 
 | Pillar (Weight) | Stock `Muse-1.5-30B` (0-Shot) | `IceWall-Omni` (30B BF16) | Measured Lift |
 |---|---:|---:|---:|
-| **AA Decision Index v2.1 Mirror (Composite)** | **57.00** | **83.47** | **`+26.47`** |
-| **AA-Paperclip (`30%` — invoices, MSAs, resumes)** | 79.23 (`88.8%` acc, `0.096` Brier) | **99.71** (`99.83%` acc, `0.001` Brier) | **`+20.48`** |
+| **AA Decision Index v2.1 Mirror (Composite)** | **57.00** | **83.11** | **`+26.11`** |
+| **AA-Paperclip (`30%` — invoices, MSAs, resumes)** | 79.23 (`88.8%` acc, `0.096` Brier) | **99.80** (`99.89%` acc, `0.0009` Brier) | **`+20.57`** |
 | **EvalSafe O*NET (`15%` — policy & safety)** | 85.40 (`91.7%` acc, `0.063` Brier) | **100.00** (`100.0%` acc, `0.000` Brier) | **`+14.60`** |
-| **AA-Symmetry (`15%` — reorder + paraphrase + negation)** | 77.72 | **100.00** | **`+22.28`** |
+| **AA-Symmetry (`15%` — reorder + paraphrase + negation)** | 77.72 | **99.99** | **`+22.27`** |
 | — *Exact Logical Negation Flip Rate* | **28.67%** | **100.00%** | **`+71.33 pp`** |
-| **When2Call (`10%` — agent tool routing)** | 33.89 (`65.8%` acc) | **76.46** (`86.4%` acc) | **`+42.57`** |
-| **AA-Omniscience (`15%` — self-knowledge abstention)** | 35.85 (`27.75%` wrong guesses) | **73.21** (`81.5%` acc, `1.5%` abstain) | **`+37.36`** |
-| **HLE-MultiChoice (`15%` — graduate STEM abstention)** | 0.00 (`56.50%` wrong guesses) | **32.89** (`53.25%` acc, `#1` of 16) | **`+32.89`** |
+| **When2Call (`10%` — agent tool routing)** | 33.89 (`65.8%` acc) | **76.15** (`86.2%` acc) | **`+42.26`** |
+| **AA-Omniscience (`15%` — self-knowledge abstention)** | 35.85 (`27.75%` wrong guesses) | **72.82** (`81.25%` acc, `3.5%` abstain) | **`+36.97`** |
+| **HLE-MultiChoice (`15%` — graduate STEM abstention)** | 0.00 (`56.50%` wrong guesses) | **30.91** (`48.50%` acc, `#1` of 16) | **`+30.91`** |
 
 ---
 
-## 3. Sovereign Single-GPU Deployment Footprints
+## 3. Sovereign Single-GPU Deployment Footprints (All Editions Include Joint-Aligned 50L Vision)
 
-| Precision | Weight Footprint | Target Accelerator | Notes |
+| Precision | Weight Footprint | Target Accelerator | Verified Parity |
 |---|---|---|---|
-| **BF16 (Reference)** | `~51.6 GiB` backbone (`~55.9 GiB` w/ 50L Vision) | `1 × 80 GiB` (H200 / B300) | Verified `83.47` AA Mirror · `96.48%` Security Arena · `0.9951` SOCBench CV-F1 · `20/20` Vision |
-| **W8A8 FP8** | `~26 GiB` | `1 × 40 GiB` (A100 / L40S) | `<= 0.10 pt` mirror parity verified across the `Muse-1.5-30B` decision architecture (built to order for Sovereign VPC) |
-| **NVFP4** | `~17.5 GiB` | `1 × 24 GiB` (L4 / RTX 6000 Ada) | `<= 0.23 pt` mirror parity verified across the `Muse-1.5-30B` decision architecture (built to order for Sovereign VPC) |
+| **BF16 (Reference)** | `49.43 GiB` LLM + `4.89 GiB` 50L Vision | `1 × 80 GiB` (H200 / B300) | **`83.11`** AA Mirror · `0.9953` AUPRC (`96.35%` Acc) · `0/120` flips · `20/20` Vision · `76.22` Jev `0.3` Vision |
+| **W8A8 FP8 (ModelOpt)** | `26.00 GiB` LLM + `4.89 GiB` 50L Vision | `1 × 48 GiB / 80 GiB` (L40S / H100 / B300) | **`83.22`** AA Mirror (`+0.11`) · `0.9949` AUPRC (`96.15%` Acc) · `0/120` flips · `20/20` Vision |
+| **NVFP4 (ModelOpt C4 Mixed)** | `17.55 GiB` LLM + `4.89 GiB` 50L Vision | `1 × 24 GiB / 32 GiB` (RTX 5090 / PRO 6000 / B200) | **`82.89`** AA Mirror (`-0.22`) · **`0.9955` AUPRC** (`96.35%` Acc) · `0/120` flips · `20/20` Vision |

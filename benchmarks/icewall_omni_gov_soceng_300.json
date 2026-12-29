@@ -1,16 +1,16 @@
 {
   "n": 300,
-  "tp": 194,
+  "tp": 195,
   "tn": 105,
   "fp": 0,
-  "fn": 1,
-  "acc_pct": 99.67,
-  "brier": 0.002432,
-  "min_atk_p": 0.178,
-  "max_ben_p": 0.07862,
-  "gap": 0.09937,
-  "tactic_7way_gated_pct": 95.0,
-  "locate_overlap_pct": 88.82,
-  "locate_exact_pct": 85.88,
-  "elapsed_sec": 31.4
+  "fn": 0,
+  "acc_pct": 100.0,
+  "brier": 0.000569,
+  "min_atk_p": 0.62979,
+  "max_ben_p": 0.11219,
+  "gap": 0.51761,
+  "tactic_7way_gated_pct": 97.33,
+  "locate_overlap_pct": 87.06,
+  "locate_exact_pct": 84.71,
+  "elapsed_sec": 32.9
 }

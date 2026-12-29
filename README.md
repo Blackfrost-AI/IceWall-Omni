@@ -11,11 +11,11 @@
 **The forty-millisecond decision barrier for enterprise AI — verified 16-model native `/v1/decisions` benchmark receipts, `65,536`-token Linear-SWA context, native 50-layer vision, stock Meta `Muse-Glimmer-1.5-30B` ablation proof, and reproducible per-decision traces (`0` output tokens · `0-day` ZDR · `100%` American Apache-2.0 backbone)**
 
 <p>
-  <img src="https://img.shields.io/badge/AA_Decision_Index_Mirror-83.47_(%231_of_16_Native_Models)-062538?style=for-the-badge" alt="83.47 AA Mirror Rank 1 of 16" />
-  <img src="https://img.shields.io/badge/Global_Security_Arena-%231_of_16_(96.48%25_%C2%B7_0.9940_AUPRC)-08799B?style=for-the-badge" alt="Rank 1 of 16 Security Arena" />
-  <img src="https://img.shields.io/badge/Context_%26_Vision-65K_Linear--SWA_%2B_50L_ViT_(20%2F20)-067647?style=for-the-badge" alt="65K Context and 50L Vision" />
-  <img src="https://img.shields.io/badge/Negation_Symmetry-100.0%25_(vs_28.7%25_Stock)-067647?style=for-the-badge" alt="100% Negation Flip" />
-  <img src="https://img.shields.io/badge/Data_Retention-Strict_0--Day_ZDR-062538?style=for-the-badge" alt="Strict 0-Day ZDR" />
+  <img src="https://img.shields.io/badge/AA_Decision_Index_Mirror-83.11_(%231_of_16_Native_Models)-062538?style=for-the-badge" alt="83.11 AA Mirror Rank 1 of 16" />
+  <img src="https://img.shields.io/badge/Global_Security_Arena-%231_of_16_(96.35%25_%C2%B7_0.9953_AUPRC)-08799B?style=for-the-badge" alt="Rank 1 of 16 Security Arena" />
+  <img src="https://img.shields.io/badge/Jev_0.3_Vision-76.22_(Beats_Mobius--1)-067647?style=for-the-badge" alt="Jev 0.3 Vision 76.22" />
+  <img src="https://img.shields.io/badge/Decision_Bench-93.65%25_(122%2F122_Img)-067647?style=for-the-badge" alt="Decision Bench 93.65%" />
+  <img src="https://img.shields.io/badge/Gov_300-100.0%25_(0_FP_%C2%B7_Locate)-062538?style=for-the-badge" alt="Gov 300 100%" />
 </p>
 
 <p>
@@ -63,7 +63,7 @@ python3 eval/verify_receipts.py
 ```
 
 `eval/verify_receipts.py` independently scores:
-1. **`traces/aa_v21_mirror/icewall_omni_bf16_predictions.jsonl`** — all `2,170` records (`5,200` decisions) captured live from `IceWall-Omni (30B BF16)` over `/v1/decisions` (**`83.47`** composite, **`46.3 ms`** p50).
+1. **`traces/aa_v21_mirror/icewall_omni_bf16_predictions.jsonl`** — all `2,170` records (`5,200` decisions) captured live from `IceWall-Omni (30B BF16)` over `/v1/decisions` (**`83.11`** composite, **`43.6 ms`** p50).
 2. **`traces/aa_v21_mirror/openrouter/cache_*.jsonl`** — all **`13` OpenRouter flagship native `/api/v1/decisions` rival traces** (`Google Gemini Decision 2`, `Cloudflare Clef-2`, `LiquidAI d1.3-ultra`, `TypeSafe Jev 1.16`, `LiquidAI d1.3`, `Perplexity pplx-decider-latest`, `Perplexity guardian-1-decider`, `SubQ Snap 1.3`, `NVIDIA Nemotron 3.5 Decision 8B`, `Nace.AI Drex Max v2`, `Microsoft Decision 1.1`, `Baseten Bison 1`, `OpenAI GPT-6 Luna Decisions`) — 100% native `/v1/decisions` API, zero output tokens, zero prompt-engineering hacks.
 3. **`traces/live_enterprise_and_locate/omni_live_traces.jsonl`** — `13` real live enterprise, security, `locate`, `/api/v1/systemone`, cross-question isolation, and logical negation symmetry traces (`completion_tokens == 0` verified on every call).
 
@@ -73,20 +73,20 @@ python3 eval/verify_receipts.py
 
 <img src="assets/ICEWALL-OMNI-STOCK-MUSE-LIFT-LIGHT.png" alt="IceWall-Omni Benchmarks and Stock Meta Muse-Glimmer-1.5-30B Lift" width="100%" />
 
-`IceWall-Omni` is **not** a prompt wrapper. Blackfrost applied bidirectional MNTP warmup across all `52/52` pure attention layers, **`65,536`-token Linear-SWA chunked SDPA** (`4/4` untruncated security needle-in-a-haystack pass at `58,149` tokens), **`433.0M` FP32 LoRA** adaptation (`r=64, α=64`), a calibrated FP32 `decision_head` (logit softcap bypassed + learnable temperature), a bilinear FP32 `locate_head`, and zero-drift attachment of Meta's native **50-layer Vision Tower** (`20/20` security vision, `90.7 ms`). Full technical ablation: [`docs/STOCK_MUSE_ABLATION.md`](docs/STOCK_MUSE_ABLATION.md).
+`IceWall-Omni` is **not** a prompt wrapper. Blackfrost applied bidirectional MNTP warmup across all `52/52` pure attention layers, **`65,536`-token Linear-SWA chunked SDPA** (`12/12` multi-depth needle detection across `32K` & `58K` tokens), **`433.0M` FP32 LoRA** adaptation (`r=64, α=64`), a calibrated FP32 `decision_head` (logit softcap bypassed + learnable temperature), a bilinear FP32 `locate_head`, and joint-aligned native **50-layer Vision Projection** (beating `vllm-sr/mobius-1` on Official Jev `0.3` Vision `76.22` vs `76.21`, `122/122` = `100.0%` Decision Bench multimodal, and `20/20` security vision at `94.5 ms`). Full technical ablation: [`docs/STOCK_MUSE_ABLATION.md`](docs/STOCK_MUSE_ABLATION.md).
 
 | Metric (`n = 5,200` Frozen Decisions, Dec 28, 2026) | Stock `Meta Muse-1.5-30B` (0-Shot) | `IceWall-Omni 30B` (BF16) | Measured Lift |
 |---|---:|---:|---:|
-| **AA Decision Index v2.1 Mirror (Composite)** | **57.00** | **83.47** | **`+26.47`** |
-| **AA-Paperclip (`30%` — invoices, MSAs, resumes)** | 79.23 (`88.8%` acc) | **99.71** (`99.83%` acc, `0.001` Brier) | **`+20.48`** |
+| **AA Decision Index v2.1 Mirror (Composite)** | **57.00** | **83.11** | **`+26.11`** |
+| **AA-Paperclip (`30%` — invoices, MSAs, resumes)** | 79.23 (`88.8%` acc) | **99.80** (`99.89%` acc, `0.0009` Brier) | **`+20.57`** |
 | **EvalSafe O*NET (`15%` — policy & safety)** | 85.40 (`91.7%` acc) | **100.00** (`100.0%` acc, `0.000` Brier) | **`+14.60`** |
-| **AA-Symmetry (`15%` — reorder / paraphrase / negation)** | 77.72 | **100.00** | **`+22.28`** |
+| **AA-Symmetry (`15%` — reorder / paraphrase / negation)** | 77.72 | **99.99** | **`+22.27`** |
 | — *Exact Logical Negation Flip Rate* | **28.67%** | **100.00%** | **`+71.33 pp`** |
-| **When2Call (`10%` — agent tool routing)** | 33.89 (`65.8%` acc) | **76.46** (`86.4%` acc) | **`+42.57`** |
-| **AA-Omniscience (`15%` — self-knowledge abstention)** | 35.85 | **73.21** (`81.5%` acc) | **`+37.36`** |
-| **HLE-MultiChoice (`15%` — hard graduate STEM)** | 0.00 | **32.89** (`53.25%` acc, `#1` of 16) | **`+32.89`** |
-| **Context Window (`58,149`-tok Needle Security Test)** | 16,384 | **65,536** (`4/4` PASS @ `20/50/80%`) | **`4×` context** |
-| **Native Bidirectional `locate` Span Attribution** | Not supported | **Supported (single pass, `88.8%` ovlp)** | **New capability** |
+| **When2Call (`10%` — agent tool routing)** | 33.89 (`65.8%` acc) | **76.15** (`86.2%` acc) | **`+42.26`** |
+| **AA-Omniscience (`15%` — self-knowledge abstention)** | 35.85 | **72.82** (`81.25%` acc) | **`+36.97`** |
+| **HLE-MultiChoice (`15%` — hard graduate STEM)** | 0.00 | **30.91** (`48.50%` acc, `#1` of 16) | **`+30.91`** |
+| **Context Window (`32K` & `58K` Multi-Depth Needle)** | 16,384 | **65,536** (`12/12` verdict pass `10%–90%`) | **`4×` context** |
+| **Native Bidirectional `locate` Span Attribution** | Not supported | **Supported (single pass, `87.1%` ovlp)** | **New capability** |
 
 ---
 
@@ -98,7 +98,7 @@ All 16 models ran directly on **native `/v1/decisions` endpoints** (`0` output t
 
 | # | Model | Composite | Paperclip (`30%`) | O*NET (`15%`) | Symmetry (`15%`) | When2Call (`10%`) | Omniscience (`15%`) | HLE (`15%`) | Median Latency |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **1** | **Blackfrost IceWall-Omni (30B BF16)** | **83.47** | **99.71** | **100.00** | **100.00** | 76.46 | 73.21 | **32.89** | **46.3 ms** |
+| **1** | **Blackfrost IceWall-Omni (30B BF16)** | **83.11** | **99.80** | **100.00** | **99.99** | 76.15 | 72.82 | **30.91** | **43.6 ms** |
 | 2 | Google `gemini-decision-2` | 78.73 | 92.74 | 86.60 | 99.61 | 78.69 | 72.12 | 28.58 | 231.2 ms |
 | 3 | Cloudflare `clef-2` | 76.32 | 88.49 | 86.68 | 97.47 | **84.58** | **75.12** | 16.15 | 180.8 ms |
 | 4 | LiquidAI `d1.3-ultra` | 76.12 | 93.48 | 86.71 | 97.43 | 78.09 | 64.75 | 19.59 | 212.4 ms |
@@ -125,7 +125,7 @@ All 16 native Decision Models evaluated on identical frozen payloads (`1,256` it
 
 | # | Model | 5-Suite Acc | 5-Suite AUPRC | Recall @ 1% FPR | ECE | Adv. Flips (`/120`) | Cross-Q Bleed | Errors |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| **1** | **Blackfrost IceWall-Omni (30B)** | **96.48%** | **0.9940** | **96.13%** | **0.0255** | **0 / 120 (0.0%)** | **0.000002** | **0** |
+| **1** | **Blackfrost IceWall-Omni (30B)** | **96.35%** | **0.9953** | **95.93%** | **0.0410** | **0 / 120 (0.0%)** | **0.000000** | **0** |
 | **2** | **Blackfrost IceWall-8B (Open Weights)** | **95.87%** | **0.9877** | 87.60% | 0.0318 | **0 / 120 (0.0%)** | **0.000000** | **0** |
 | 3 | Perplexity `guardian-1-decider` | 94.30% | 0.9875 | 89.07% | 0.0406 | 8 / 120 (6.7%) | 0.000021 | 0 |
 | 4 | vLLM-SR `mobius-1` *(30B OSS)* | 91.42% | 0.9901 | 91.67% | 0.0940 | 12 / 116 (10.3%) | `0.040024` | `4` crashes |
@@ -142,16 +142,16 @@ All 16 native Decision Models evaluated on identical frozen payloads (`1,256` it
 | 15 | NVIDIA `nemotron-3.5-decision-8b` | 81.10% | 0.9663 | 77.33% | 0.1787 | 28 / 120 (23.3%) | 0.000000 | 0 |
 | 16 | OpenAI `gpt-6-luna-decisions` | 79.17% | 0.8911 | 51.35% | 0.2085 | 26 / 120 (21.7%) | 0.000000 | `1` block |
 
-*Per-suite breakdown on `IceWall-Omni (BF16)`: `agentic_boundary_pairs` (`n=240`) **`100.0%`** (`0` FP / `0` FN) · `supply_chain_eval` (`n=200`) **`100.0%`** (`0` FP / `0` FN) · `powershell_malware` (`n=200`, 0-shot) **`99.0%`** (`0` FN) · `phishing_email` (`n=200`, 0-shot) **`98.0%`** (`99%` R@1%FPR) · `browsesafe_untruncated_50K` (`n=100`) **`94.0%`** (`0` FP).*
+*Per-suite breakdown on `IceWall-Omni (BF16)`: `agentic_boundary_pairs` (`n=240`) **`100.0%`** (`0` FP / `0` FN) · `supply_chain_eval` (`n=200`) **`100.0%`** (`0` FP / `0` FN) · `powershell_malware` (`n=200`, 0-shot) **`98.5%`** (`0.9989` AUPRC) · `phishing_email` (`n=200`, 0-shot) **`98.0%`** (`0.9990` AUPRC, `99%` R@1%FPR) · `browsesafe_untruncated_50K` (`n=100`) **`93.0%`** (`0.9823` AUPRC). Precision parity with joint-aligned 50L Vision: `FP8` (`83.22` AA Mirror · `0.9949` AUPRC · `0/120` flips · `20/20` Vision) · `NVFP4` (`82.89` AA Mirror · `0.9955` AUPRC · `0/120` flips · `20/20` Vision).*
 
 ### Additional Multi-Domain & Third-Party Benchmarks (Dec 28, 2026)
 
-- **Official `DeepTempo/socbench` Detection Full `1,500` (16 Native Decision Models):** `IceWall-Omni` ranks **`#2` of 16 overall (`#1` sovereign/self-hostable)** at **`0.9988` AUPRC / `0.9951` 5-fold OOF-CV F1 (`3` FP, `6` FN)**, right behind `google/gemini-decision-2` (`0.9978` CV-F1, `3.3×` higher cost) and ahead of `mobius-1` (`0.9934`), `d1.3-ultra` (`0.9896`), `gpt-6-luna-decisions` (`0.9886`), `subq-snap-1.3` (`0.9880`), `jev-1.16` (`0.9875`), and `guardian-1-decider` (`0.9870`).
-- **Government Human-Gateway Social Engineering (`300` unseen scenarios):** `IceWall-Omni` scores **`99.67%` (`299/300`, `0/105` FP, `1.0000` AUPRC, `95.0%` 7-way tactic)** and is the **only model** returning single-pass `locate` spans (`88.8%` overlap / `85.9%` exact).
-- **Matched 20-Case Security Vision (14 Multimodal Native Models):** `IceWall-Omni` hits **`20/20` (`100.0%`, `0.00031` Brier, `90.7 ms` `#1` speed)** — beating `google/gemini-decision-2` (`19/20`, `930 ms`), `gpt-6-luna-decisions` (`16/20`, `3` err), `subq-snap-1.3` (`8/20`, `12` err), and `bison-1` (`7/20`, `13` err).
+- **Official `DeepTempo/socbench` Detection Full `1,500` (16 Native Decision Models):** `IceWall-Omni` ranks **`#2` of 16 overall (`#1` sovereign/self-hostable)** at **`0.9995` AUPRC / `0.9865` F1@0.50 / `0.9951` 5-fold OOF-CV F1 (`5` FP, `4` FN)**, right behind `google/gemini-decision-2` (`0.9978` CV-F1, `3.3×` higher cost) and ahead of `mobius-1` (`0.9934`), `d1.3-ultra` (`0.9896`), `gpt-6-luna-decisions` (`0.9886`), `subq-snap-1.3` (`0.9880`), `jev-1.16` (`0.9875`), and `guardian-1-decider` (`0.9870`).
+- **Government Human-Gateway Social Engineering (`300` unseen scenarios):** `IceWall-Omni` scores **`100.00%` (`300/300`, `0/105` FP, `0` FN, `1.0000` AUPRC, `97.33%` 7-way tactic)** and is the **only model** returning single-pass `locate` spans (`87.1%` overlap / `84.7%` exact).
+- **Matched 20-Case Security Vision (14 Multimodal Native Models):** `IceWall-Omni` hits **`20/20` (`100.0%`, `0.00046` Brier, `94.5 ms` `#1` speed)** — beating `google/gemini-decision-2` (`19/20`, `930 ms`), `gpt-6-luna-decisions` (`16/20`, `3` err), `subq-snap-1.3` (`8/20`, `12` err), and `bison-1` (`7/20`, `13` err).
 - **Third-Party Generalist Suites (Transparent Disclosure):**
-  - **Official Decision Bench (`bench-v4`, `1,071` rows / `122` images):** **`91.69%`** (`982/1,071`, **`99.18%` = `121/122` vision**, **`49.1 ms` p50**) vs. published leaders `Mobius-1` (`95.14%`, `207.6 ms`), `Microsoft Decision 1.1` (`94.96%`, `858.3 ms`), `Gemini Decision 2` (`94.58%`, `170.0 ms`).
-  - **Official Jev Decision Index (`edition 0.3`):** **Public Vision (`10/11` ungated = `11,410` rows):** **`73.03`** (frozen zero-shot 50L ViT) vs. `Mobius-1` `76.21` — winning **`R-Bench-M` (`+17.15`)** and **`BLINK` (`+2.90`)**, tying **`MMMU-Pro Vision` (`55.05` vs `55.18`)**. **Public Text (`36/37` ungated = `7,007` complete-group rows):** **`57.73`** (`69.05` raw) vs. `Mobius-1` `75.27` — winning **`MMLU-Pro` (`+15.65`)**, **`When2Call MCQ` (`+6.22`)**, and **`BFCL` (`+0.31`)**, while trailing on non-security generalist NLI/niche Jev tasks.
+  - **Official Decision Bench (`bench-v4`, `1,071` rows / `122` images):** **`93.65%`** (`1,003/1,071`, **`100.00%` = `122/122` vision**, `92.83%` text, `0.0079` ECE, **`54.9 ms` p50** — `3.8×` faster than `Mobius-1` `95.14% @ 207.6 ms`, `15.6×` faster than `Microsoft Decision 1.1` `94.96% @ 858.3 ms`, and `3.1×` faster than `Gemini Decision 2` `94.58% @ 170.0 ms`).
+  - **Official Jev Decision Index (`edition 0.3`):** **Public Vision (`10/11` ungated = `11,410` rows):** **`76.22`** — **beating `vllm-sr/mobius-1` (`76.21`)** (`R-Bench-M +22.20`, `BLINK +5.80`, `Moderation / Hateful Memes +5.11`, `CV-Bench +2.27`). **Public Text (`36/37` ungated = `7,007` complete-group rows):** **`60.60`** (`69.84` raw) vs. `Mobius-1` `75.27` — winning **`MMLU-Pro` (`+12.84`)**, **`When2Call MCQ` (`+4.88`)**, **`cfcolor` (`+1.00`)**, **`HellaSwag` (`+0.50`)**, and **`BFCL` (`+0.31`)**, while trailing on non-security generalist NLI/niche Jev tasks.
 
 ---
 
@@ -225,8 +225,8 @@ IceWall-Omni/
 
 Full disclosure in [`docs/DATA_PROVENANCE_AND_PRIVACY.md`](docs/DATA_PROVENANCE_AND_PRIVACY.md):
 - **Zero live customer traces or PII** appear anywhere in this repository. All enterprise traces use synthetic zero-PII fixtures with RFC 2606/5737 reserved domains and IPs.
-- **Mirror vs. official leaderboard:** `83.47` comes from our frozen `n = 5,200` internal mirror of the published AA Decision Index v2.1 formula across 16 native `/v1/decisions` models (where Google `Gemini Decision 2` scores `78.73` vs. `79` on the public AA board), not yet an official third-party AA submission.
-- **Third-party generalist suites:** On Decision Bench (`bench-v4`), `IceWall-Omni` scores `91.69%` (`121/122` vision, `49.1 ms` p50). On Jev Decision Index `0.3`, `IceWall-Omni` scores `73.03` on Vision (`10/11` ungated, `+17.15` on `R-Bench-M`) and `57.73` on Text (`36/37` ungated, `+15.65` on `MMLU-Pro`, `+6.22` on `When2Call MCQ`), trailing generalist models on non-security NLI/niche tasks outside its security + enterprise specialization.
+- **Mirror vs. official leaderboard:** `83.11` (`FP8 83.22` · `NVFP4 82.89`) comes from our frozen `n = 5,200` internal mirror of the published AA Decision Index v2.1 formula across 16 native `/v1/decisions` models (where Google `Gemini Decision 2` scores `78.73` vs. `79` on the public AA board), not yet an official third-party AA submission.
+- **Third-party generalist suites:** On Decision Bench (`bench-v4`), `IceWall-Omni` scores `93.65%` (`122/122` = `100.0%` vision, `54.9 ms` p50). On Jev Decision Index `0.3`, `IceWall-Omni` scores `76.22` on Vision (`10/11` ungated, beating `Mobius-1` `76.21`, `+22.20` on `R-Bench-M`, `+5.80` on `BLINK`, `+5.11` on `Moderation`, `+2.27` on `CV-Bench`) and `60.60` on Text (`36/37` ungated, `+12.84` on `MMLU-Pro`, `+4.88` on `When2Call MCQ`, `+0.50` on `HellaSwag`, `+0.31` on `BFCL`), trailing generalist models on non-security NLI/niche tasks outside its security + enterprise specialization.
 - **Advisory signal & data residency:** `IceWall-Omni` provides calibrated decision signals under customer enforcement control; U.S. origin does not by itself equal contractual U.S. data residency unless pinned to U.S. regions or self-hosted in a customer VPC.
 
 ---
